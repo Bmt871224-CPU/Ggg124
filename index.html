@@ -1,0 +1,3576 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>羽球小將｜居家自主訓練集點卡</title>
+  <style>
+    /* ==================== 1. 零外部依賴・原生簡約清新運動風 CSS ==================== */
+    :root {
+      --bg-page: #F6FBF9;
+      --bg-card: #FFFFFF;
+      --bg-mint-soft: #ECFDF5;
+      --bg-mint-tint: #D1FAE5;
+      --mint-primary: #10B981;
+      --mint-dark: #059669;
+      --mint-deep: #047857;
+      --shuttle-neon: #84CC16;
+      --shuttle-soft: #ECFCCB;
+      --shuttle-border: #BEF264;
+      --ink-900: #1E293B;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --border-light: #D1FAE5;
+      --border-muted: #E2E8F0;
+      --rose-600: #E11D48;
+      --rose-50: #FFF1F2;
+      --amber-800: #92400E;
+      --amber-50: #FFFBEB;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 4px 16px -2px rgba(16, 185, 129, 0.08);
+      --shadow-hero: 0 10px 24px -6px rgba(16, 185, 129, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-900);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, [data-action], label.btn-label, select, input, textarea {
+      touch-action: manipulation;
+    }
+
+    button, [data-action], label.btn-label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    button:active:not(:disabled), [data-action]:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.08);
+    }
+
+    @media (min-width: 680px) {
+      .app-shell {
+        min-height: calc(100vh - 24px);
+        margin: 12px auto;
+        border-radius: 28px;
+        border: 1px solid var(--border-light);
+        overflow: hidden;
+      }
+    }
+
+    /* ==================== 2. 頂部狀態列 ==================== */
+    .top-header {
+      background: linear-gradient(145deg, #ECFDF5 0%, #FFFFFF 55%, #ECFCCB 100%);
+      padding: 16px 18px 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #A7F3D0;
+      font-size: 12px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      color: var(--mint-deep);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--shuttle-soft);
+      border: 1px solid var(--shuttle-border);
+      color: var(--ink-900);
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+    }
+
+    .health-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint-primary);
+      display: inline-block;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .student-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 18px;
+      padding: 6px 12px 6px 8px;
+      text-align: left;
+      transition: background 0.15s;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .student-switch-btn:hover {
+      background: var(--bg-mint-soft);
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--bg-mint-tint);
+      border: 2px solid var(--mint-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .student-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--ink-900);
+      flex-wrap: wrap;
+    }
+
+    .title-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--shuttle-soft);
+      color: var(--ink-900);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .switch-hint {
+      font-size: 11px;
+      color: var(--mint-dark);
+      font-weight: 700;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .account-btn {
+      background: #FFFFFF;
+      color: var(--mint-deep);
+      border: 1.5px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .account-btn:hover {
+      background: var(--bg-mint-soft);
+    }
+
+    .coach-entry-btn {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.16);
+    }
+
+    .coach-entry-btn:hover {
+      background: var(--mint-dark);
+    }
+
+    /* 集點錢包主卡片 */
+    .points-hero {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .points-hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .points-label {
+      font-size: 12px;
+      color: #D1FAE5;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .points-num {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ECFCCB;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .points-unit {
+      font-size: 13px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .daily-stat-box {
+      text-align: right;
+    }
+
+    .daily-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .next-reward-hint {
+      font-size: 11px;
+      color: #ECFDF5;
+      margin: 5px 0 0;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(4, 120, 87, 0.55);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #ECFCCB;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    /* ==================== 3. 四大主分頁導覽列 ==================== */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-tab-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-500);
+      border-radius: 14px;
+      padding: 9px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+      transition: all 0.15s;
+    }
+
+    .nav-tab-btn:hover {
+      background: var(--bg-page);
+      color: var(--ink-900);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--bg-mint-soft);
+      border-color: #A7F3D0;
+      color: var(--mint-deep);
+      font-weight: 900;
+    }
+
+    .nav-tab-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--shuttle-neon);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    /* ==================== 4. 主內容區 ==================== */
+    .main-content {
+      flex: 1;
+      padding: 18px 16px 28px;
+      background: var(--bg-page);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink-900);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-bar {
+      width: 5px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--mint-primary);
+      display: inline-block;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin: 3px 0 0;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .empty-plan-card {
+      background: #FFFFFF;
+      border: 2px dashed #A7F3D0;
+      border-radius: 22px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--mint-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--mint-dark);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--mint-deep);
+      border: 1.5px solid #A7F3D0;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-mint-soft);
+    }
+
+    .btn-soft {
+      background: var(--bg-mint-soft);
+      color: var(--mint-deep);
+      border: 1px solid #A7F3D0;
+    }
+
+    .btn-amber {
+      background: #FEF3C7;
+      color: var(--amber-800);
+      border: 1px solid #FDE68A;
+    }
+
+    .btn-danger {
+      background: var(--rose-50);
+      color: var(--rose-600);
+      border: 1px solid #FECDD3;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 11px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #A7F3D0;
+      background: #FFFFFF;
+      color: var(--ink-900);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--mint-primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+
+    /* 訓練任務卡片 */
+    .drill-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .drill-card:hover {
+      border-color: var(--mint-primary);
+    }
+
+    .drill-card.done {
+      background: #F8FEFB;
+      border-color: #6EE7B7;
+    }
+
+    .drill-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drill-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--bg-mint-soft);
+      border: 1.5px solid #A7F3D0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .drill-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .cat-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-mint-tint);
+      color: var(--mint-deep);
+    }
+
+    .pts-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--shuttle-soft);
+      color: #3F6212;
+      border: 1px solid var(--shuttle-border);
+    }
+
+    .drill-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink-900);
+      margin: 0;
+    }
+
+    .drill-target {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin: 2px 0 0;
+    }
+
+    .status-chip {
+      padding: 7px 12px;
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-chip.todo {
+      background: var(--mint-primary);
+      color: #FFFFFF;
+    }
+
+    .status-chip.done {
+      background: var(--shuttle-soft);
+      color: #3F6212;
+      border: 1px solid var(--shuttle-border);
+    }
+
+    /* 訓練日誌卡片 */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-filter {
+      border: 1px solid #A7F3D0;
+      background: #FFFFFF;
+      color: var(--ink-700);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill-filter.active {
+      background: var(--mint-primary);
+      border-color: var(--mint-primary);
+      color: #FFFFFF;
+    }
+
+    .journal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .journal-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-mint-soft);
+      border: 1px solid #A7F3D0;
+      color: var(--mint-deep);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .coach-stamp {
+      border: 2px solid var(--rose-600);
+      color: var(--rose-600);
+      background: var(--rose-50);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 10px;
+      transform: rotate(-3deg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .note-box {
+      background: var(--bg-page);
+      border: 1px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .note-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--mint-deep);
+    }
+
+    .note-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-900);
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .coach-reply-box {
+      margin-top: 10px;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border-muted);
+      background: #F8FAFC;
+    }
+
+    .coach-reply-box.has-reply {
+      background: var(--amber-50);
+      border-color: #FDE68A;
+    }
+
+    .journal-photo-wrap {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .journal-photo-wrap img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 禮物商店網格 */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .reward-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .reward-emoji {
+      width: 58px;
+      height: 58px;
+      margin: 6px auto;
+      border-radius: 18px;
+      background: var(--bg-mint-soft);
+      border: 1.5px solid #A7F3D0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    /* ==================== 5. 彈窗系統 ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+    }
+
+    .modal-box.wide {
+      max-width: 660px;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      background: var(--bg-mint-soft);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-head.dark {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-light);
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .close-x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink-700);
+      font-size: 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 學員自主帳號管理元件 */
+    .picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .avatar-opt {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--mint-primary);
+      background: var(--bg-mint-soft);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .title-chip-opt {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink-700);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .title-chip-opt.selected {
+      border-color: var(--mint-primary);
+      background: var(--shuttle-soft);
+      color: var(--ink-900);
+    }
+
+    .acc-sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 教練 SVG 動畫 */
+    .svg-stage {
+      width: 100%;
+      height: 135px;
+      background: #FFFFFF;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @keyframes swingRacket {
+      0%, 100% { transform: rotate(-25deg); }
+      50% { transform: rotate(35deg); }
+    }
+    @keyframes shuttleFly {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(65px, -22px); }
+    }
+    @keyframes stepMove {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(35px, -18px); }
+      50% { transform: translate(0, 0); }
+      75% { transform: translate(-35px, -18px); }
+    }
+    @keyframes jumpUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    .anim-racket {
+      transform-origin: 50px 72px;
+      animation: swingRacket 1.4s ease-in-out infinite;
+    }
+    .anim-ball {
+      animation: shuttleFly 1.4s ease-in-out infinite;
+    }
+    .anim-step {
+      animation: stepMove 2.4s ease-in-out infinite;
+    }
+    .anim-jump {
+      animation: jumpUp 0.8s ease-in-out infinite;
+    }
+
+    /* PIN 鍵盤 */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .pin-slot {
+      width: 44px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid #A7F3D0;
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .pin-slot.filled {
+      border-color: var(--mint-primary);
+      background: var(--bg-mint-soft);
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pin-key {
+      padding: 13px 0;
+      border-radius: 14px;
+      border: 1px solid #D1FAE5;
+      background: var(--bg-page);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink-900);
+    }
+    .pin-key:hover {
+      background: var(--bg-mint-tint);
+    }
+
+    /* 教練後台子分頁 */
+    .coach-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .coach-sub-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid #A7F3D0;
+      background: #FFFFFF;
+      color: var(--ink-700);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .coach-sub-btn.active {
+      background: var(--mint-primary);
+      border-color: var(--mint-primary);
+      color: #FFFFFF;
+    }
+    .coach-panel {
+      display: none;
+    }
+    .coach-panel.active {
+      display: block;
+    }
+
+    #toast-box {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: 92%;
+      max-width: 380px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border-left: 4px solid var(--mint-primary);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+    .toast-msg.warn {
+      border-left-color: #F59E0B;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-700);
+      margin-bottom: 5px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-box"></div>
+
+  <div class="app-shell">
+
+    <!-- ==================== 1. 頂部狀態列 ==================== -->
+    <header class="top-header">
+      <div class="status-strip">
+        <div class="date-pill">
+          <span>📅</span>
+          <span id="ui-today-date">2026年12月3日 週四</span>
+        </div>
+        <div class="health-pill" title="雲端同步與本機備援狀態" data-action="trigger-cloud-sync">
+          <span class="health-dot" id="ui-cloud-dot"></span>
+          <span id="ui-storage-status">本機模式・可點擊同步</span>
+        </div>
+      </div>
+
+      <div class="profile-row">
+        <button type="button" class="student-switch-btn" data-action="open-account-modal" data-mode="switch">
+          <div class="avatar-circle" id="ui-student-avatar">🏸</div>
+          <div style="min-width:0;">
+            <div class="student-name-line">
+              <span id="ui-student-name">尚未建立學員</span>
+              <span class="title-tag" id="ui-student-title">待設定</span>
+              <span style="font-size:11px;color:#059669;">▼</span>
+            </div>
+            <span class="switch-hint" id="ui-student-hint">點擊建立或切換小將帳號</span>
+          </div>
+        </button>
+
+        <div class="header-actions">
+          <button type="button" class="account-btn" data-action="open-account-modal" data-mode="edit">
+            <span>⚙️</span>
+            <span>帳號管理</span>
+          </button>
+          <button type="button" class="coach-entry-btn" data-action="open-coach-gate">
+            <span>🛡️</span>
+            <span>教練後台</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 集點錢包儀表板 -->
+      <div class="points-hero">
+        <div class="points-hero-top">
+          <div>
+            <p class="points-label">目前可用訓練點數</p>
+            <div>
+              <span class="points-num" id="ui-student-points">0</span>
+              <span class="points-unit">點</span>
+            </div>
+          </div>
+          <div class="daily-stat-box">
+            <span class="daily-badge" id="ui-daily-count">今日完成 0 / 0 項</span>
+            <p class="next-reward-hint" id="ui-next-reward-hint">尚未設定禮物商店獎品</p>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="ui-progress-label">前往「教練後台」新增訓練功課與獎品</span>
+            <span id="ui-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="ui-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. 四大主分頁導覽列 ==================== -->
+    <nav class="main-nav">
+      <button type="button" class="nav-tab-btn active" id="tab-btn-tasks" data-action="switch-tab" data-tab="tasks">
+        <span class="nav-tab-icon">🏸</span>
+        <span>今日功課</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-btn-journal" data-action="switch-tab" data-tab="journal">
+        <span class="nav-tab-icon">📓</span>
+        <span>訓練日誌</span>
+        <span class="nav-dot" id="dot-journal" style="display:none;"></span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-btn-rewards" data-action="switch-tab" data-tab="rewards">
+        <span class="nav-tab-icon">🎁</span>
+        <span>禮物商店</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-btn-vouchers" data-action="switch-tab" data-tab="vouchers">
+        <span class="nav-tab-icon">🎟️</span>
+        <span>我的票券</span>
+        <span class="nav-dot" id="dot-vouchers" style="display:none;"></span>
+      </button>
+    </nav>
+
+    <!-- ==================== 3. 主內容區 ==================== -->
+    <main class="main-content">
+
+      <!-- 【分頁一：今日功課】 -->
+      <section class="tab-panel active" id="panel-tasks">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span class="title-bar"></span>今日自主訓練功課</h2>
+            <p class="section-sub">點擊任一訓練卡片看教練動作講解，上傳照片打卡賺取點數！</p>
+          </div>
+          <select class="select-ctrl" id="ui-cat-filter" style="width:auto;padding:7px 10px;font-size:12px;font-weight:800;">
+            <option value="ALL">全部分類</option>
+            <option value="手感">手感</option>
+            <option value="步法">步法</option>
+            <option value="揮拍">揮拍</option>
+            <option value="體能">體能</option>
+          </select>
+        </div>
+        <div id="ui-tasks-container"></div>
+      </section>
+
+      <!-- 【分頁二：訓練日誌（寫心得空間 + 教練評語）】 -->
+      <section class="tab-panel" id="panel-journal">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span class="title-bar"></span>訓練日誌（心得與教練評語）</h2>
+            <p class="section-sub">記錄每天的練球心得與日期，查看教練給你的專屬評語與認證章！</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-new-journal">
+            <span>＋ 寫新日誌</span>
+          </button>
+        </div>
+
+        <div class="filter-bar" id="ui-journal-month-bar"></div>
+        <div id="ui-journal-container"></div>
+      </section>
+
+      <!-- 【分頁三：禮物商店】 -->
+      <section class="tab-panel" id="panel-rewards">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span class="title-bar"></span>羽球小將禮物商店</h2>
+            <p class="section-sub">努力練球累積點數，兌換喜歡的羽球裝備與特訓獎勵！</p>
+          </div>
+          <span class="cat-pill" style="font-size:12px;padding:6px 12px;">可用：<strong id="ui-store-points">0</strong> 點</span>
+        </div>
+        <div class="rewards-grid" id="ui-rewards-container"></div>
+      </section>
+
+      <!-- 【分頁四：我的票券】 -->
+      <section class="tab-panel" id="panel-vouchers">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title"><span class="title-bar"></span>我的電子兌換票券</h2>
+            <p class="section-sub">上課時出示「待核銷」票券給教練確認即可領取獎品！</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="pill-filter active" id="vf-btn-unused" data-action="filter-vouchers" data-filter="unused">待核銷</button>
+            <button type="button" class="pill-filter" id="vf-btn-used" data-action="filter-vouchers" data-filter="used">已核銷</button>
+          </div>
+        </div>
+        <div id="ui-vouchers-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 1: 訓練詳情、教練動作講解與打卡 ==================== -->
+  <div class="modal-backdrop" id="modal-task">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="cat-pill" id="m-task-cat">手感</span>
+            <span class="pts-pill" id="m-task-pts">+20 點</span>
+          </div>
+          <h3 style="margin:4px 0 0;font-size:16px;font-weight:900;" id="m-task-title">訓練項目</h3>
+        </div>
+        <button type="button" class="close-x-btn" data-action="close-modal" data-modal="modal-task">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="card" style="background:#F6FBF9;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:900;color:#047857;">✨ 教練動作講解與動態示意</span>
+            <span style="font-size:11px;font-weight:800;color:#059669;" id="m-task-target">目標</span>
+          </div>
+
+          <div class="svg-stage" id="m-task-svg"></div>
+
+          <div style="background:#ECFCCB;border:1px solid #BEF264;border-radius:14px;padding:10px 12px;margin-top:10px;">
+            <div style="font-size:10px;font-weight:900;color:#4D7C0F;">教練必勝口訣</div>
+            <div style="font-size:13px;font-weight:900;color:#1E293B;margin-top:2px;" id="m-task-mantra"></div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div style="font-size:12px;font-weight:900;margin-bottom:6px;">動作步驟拆解：</div>
+            <div id="m-task-steps"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:900;">📸 上傳練習照片打卡</span>
+            <button type="button" class="btn btn-amber btn-sm" data-action="use-demo-photo">
+              ✨ 使用示範練習照
+            </button>
+          </div>
+
+          <input type="file" id="input-task-photo" accept="image/*" style="display:none;" />
+
+          <div id="task-photo-empty" style="border:2px dashed #6EE7B7;border-radius:18px;padding:16px;text-align:center;background:#ECFDF5;">
+            <p style="margin:0 0 10px;font-size:12px;font-weight:800;color:#047857;">選擇相機拍照、相簿選圖，或點上方「使用示範練習照」快速測試！</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="pick-task-photo">📷 拍照 / 選擇照片</button>
+            </div>
+          </div>
+
+          <div id="task-photo-preview" style="display:none;position:relative;border-radius:18px;overflow:hidden;border:2px solid #10B981;">
+            <img id="img-task-preview" src="" alt="練習照片預覽" style="width:100%;max-height:210px;object-fit:cover;display:block;" />
+            <button type="button" class="btn btn-sm" data-action="pick-task-photo" style="position:absolute;bottom:10px;right:10px;background:rgba(30,41,59,0.85);color:#fff;">
+              更換照片
+            </button>
+          </div>
+
+          <div class="form-group" style="margin-top:12px;margin-bottom:0;">
+            <label class="form-label">今日練球心得（會同步寫入訓練日誌）</label>
+            <textarea class="textarea-ctrl" id="input-task-note" rows="2" placeholder="寫下今天練習的感受、進步的地方或想跟教練說的話..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary btn-block" data-action="submit-task-checkin" id="btn-submit-checkin">
+          🏅 完成訓練並領取點數
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 訓練日誌寫作 / 編輯心得彈窗 ==================== -->
+  <div class="modal-backdrop" id="modal-journal-editor">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:16px;font-weight:900;" id="je-title-heading">寫下我的訓練日誌</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#64748B;">可自由選擇練習日期與補寫心得，教練會幫你寫評語喔！</p>
+        </div>
+        <button type="button" class="close-x-btn" data-action="close-modal" data-modal="modal-journal-editor">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="je-edit-id" value="" />
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">📅 訓練日期</label>
+            <input type="date" class="input-ctrl" id="je-date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">🏸 訓練項目名稱</label>
+            <input type="text" class="input-ctrl" id="je-drill-name" placeholder="例：自主對牆平抽球" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">✍️ 我的練習心得（必填）</label>
+          <textarea class="textarea-ctrl" id="je-note" rows="4" placeholder="今天練習時有什麼新發現？哪個動作變厲害了？或者想問教練什麼問題？"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="form-label" style="margin:0;">🖼️ 附上練習照片（選填）</label>
+            <button type="button" class="btn btn-soft btn-sm" data-action="pick-je-photo">＋ 選擇照片</button>
+          </div>
+          <input type="file" id="input-je-photo" accept="image/*" style="display:none;" />
+          <div id="je-photo-box" style="display:none;position:relative;border-radius:14px;overflow:hidden;border:1.5px solid #A7F3D0;">
+            <img id="img-je-preview" src="" alt="日誌照片" style="width:100%;max-height:170px;object-fit:cover;display:block;" />
+            <button type="button" class="btn btn-danger btn-sm" data-action="clear-je-photo" style="position:absolute;top:8px;right:8px;">移除照片</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary btn-block" data-action="save-journal">
+          儲存訓練日誌心得
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 學員自主帳號管理與切換 ==================== -->
+  <div class="modal-backdrop" id="modal-account">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:900;">👦 羽球小將帳號管理</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#059669;font-weight:700;">學員／家長可自行建立、切換與編輯個人帳號</p>
+        </div>
+        <button type="button" class="close-x-btn" data-action="close-modal" data-modal="modal-account">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="acc-sub-tabs">
+          <button type="button" class="pill-filter active" id="acc-tab-switch" data-action="switch-acc-mode" data-mode="switch">切換帳號</button>
+          <button type="button" class="pill-filter" id="acc-tab-create" data-action="switch-acc-mode" data-mode="create">＋ 新增我的帳號</button>
+          <button type="button" class="pill-filter" id="acc-tab-edit" data-action="switch-acc-mode" data-mode="edit">編輯目前帳號</button>
+        </div>
+
+        <!-- 子模式 A：切換帳號 -->
+        <div id="acc-panel-switch">
+          <div id="ui-student-list"></div>
+        </div>
+
+        <!-- 子模式 B：新增我的帳號 -->
+        <div id="acc-panel-create" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">小將名字 / 暱稱（必填）</label>
+            <input type="text" class="input-ctrl" id="acc-new-name" placeholder="輸入名字或暱稱" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">選擇代表頭像</label>
+            <div class="picker-grid" id="acc-new-avatar-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">選擇羽球稱號</label>
+            <div class="picker-grid" id="acc-new-title-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">個人 4 位數保護鎖 PIN 碼（選填，留空則不設鎖）</label>
+            <input type="password" class="input-ctrl" id="acc-new-pin" maxlength="4" inputmode="numeric" placeholder="例如 0808（4 位數字）" />
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" data-action="create-student-account">
+            ✨ 建立並切換到此帳號
+          </button>
+        </div>
+
+        <!-- 子模式 C：編輯目前帳號 -->
+        <div id="acc-panel-edit" style="display:none;">
+          <div id="acc-edit-empty-hint" class="card" style="text-align:center;color:#64748B;font-size:13px;display:none;">
+            目前尚未建立任何學員帳號，請先到「＋ 新增我的帳號」建立第一位小將。
+          </div>
+
+          <div id="acc-edit-form-wrap">
+            <div class="form-group">
+              <label class="form-label">名字 / 暱稱</label>
+              <input type="text" class="input-ctrl" id="acc-edit-name" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">代表頭像</label>
+              <div class="picker-grid" id="acc-edit-avatar-picker"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">羽球稱號</label>
+              <div class="picker-grid" id="acc-edit-title-picker"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">個人 4 位數保護鎖 PIN 碼（留空表示取消密碼保護）</label>
+              <input type="password" class="input-ctrl" id="acc-edit-pin" maxlength="4" inputmode="numeric" placeholder="輸入 4 位數字或留空取消" />
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" data-action="update-student-account" style="margin-bottom:16px;">
+              儲存個人帳號設定
+            </button>
+
+            <div id="acc-delete-zone" style="border-top:1px dashed #FECDD3;padding-top:14px;">
+              <div style="font-size:12px;font-weight:900;color:#E11D48;margin-bottom:6px;">移除此學員帳號</div>
+              <p style="font-size:11px;color:#9F1239;margin:0 0 8px;">移除後該帳號的點數、日誌與兌換券紀錄將一併清除。</p>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-acc-delete-step1" data-action="prepare-delete-account">
+                移除目前帳號
+              </button>
+              <div id="acc-delete-confirm-box" style="display:none;background:#FFF1F2;border:1px solid #FECDD3;border-radius:12px;padding:10px;margin-top:8px;">
+                <div style="font-size:12px;font-weight:800;color:#E11D48;margin-bottom:8px;">確定要永久移除此帳號嗎？此動作無法復原。</div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-danger btn-sm" data-action="confirm-delete-account">確定移除</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="cancel-delete-account">取消</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: 學員個人密碼鎖驗證彈窗 ==================== -->
+  <div class="modal-backdrop" id="modal-student-pin">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:900;" id="spin-title">🔐 學員帳號保護鎖</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#059669;font-weight:800;" id="spin-sub">請輸入該學員的 4 位數 PIN 碼</p>
+        </div>
+        <button type="button" class="close-x-btn" data-action="close-modal" data-modal="modal-student-pin">✕</button>
+      </div>
+
+      <div class="modal-body" style="text-align:center;">
+        <div class="pin-dots">
+          <div class="pin-slot" id="spin-slot-0"></div>
+          <div class="pin-slot" id="spin-slot-1"></div>
+          <div class="pin-slot" id="spin-slot-2"></div>
+          <div class="pin-slot" id="spin-slot-3"></div>
+        </div>
+
+        <div class="pin-pad">
+          <button type="button" class="pin-key" data-action="spin-key" data-num="1">1</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="2">2</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="3">3</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="4">4</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="5">5</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="6">6</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="7">7</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="8">8</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="9">9</button>
+          <button type="button" class="pin-key" data-action="close-modal" data-modal="modal-student-pin" style="font-size:13px;color:#64748B;">取消</button>
+          <button type="button" class="pin-key" data-action="spin-key" data-num="0">0</button>
+          <button type="button" class="pin-key" data-action="spin-back" style="font-size:15px;background:#FFFBEB;color:#92400E;">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: 教練 PIN 碼驗證彈窗 ==================== -->
+  <div class="modal-backdrop" id="modal-coach-pin">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:900;">🔒 教練／家長規劃後台驗證</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#059669;font-weight:800;">請輸入 4 位數 PIN 碼（預設：1234）</p>
+        </div>
+        <button type="button" class="close-x-btn" data-action="close-modal" data-modal="modal-coach-pin">✕</button>
+      </div>
+
+      <div class="modal-body" style="text-align:center;">
+        <div class="pin-dots">
+          <div class="pin-slot" id="pin-slot-0"></div>
+          <div class="pin-slot" id="pin-slot-1"></div>
+          <div class="pin-slot" id="pin-slot-2"></div>
+          <div class="pin-slot" id="pin-slot-3"></div>
+        </div>
+
+        <div class="pin-pad">
+          <button type="button" class="pin-key" data-action="pin-key" data-num="1">1</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="2">2</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="3">3</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="4">4</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="5">5</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="6">6</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="7">7</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="8">8</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="9">9</button>
+          <button type="button" class="pin-key" data-action="close-modal" data-modal="modal-coach-pin" style="font-size:13px;color:#64748B;">取消</button>
+          <button type="button" class="pin-key" data-action="pin-key" data-num="0">0</button>
+          <button type="button" class="pin-key" data-action="pin-back" style="font-size:15px;background:#FFFBEB;color:#92400E;">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: 教練專屬後台管理中心 ==================== -->
+  <div class="modal-backdrop" id="modal-coach-console">
+    <div class="modal-box wide">
+      <div class="modal-head dark">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:900;">🛡️ 教練／家長訓練與獎勵規劃後台</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#A7F3D0;">所有規劃與修改即時同步至學員端</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" data-action="lock-coach">鎖定返回學員端</button>
+      </div>
+
+      <div class="coach-tabs">
+        <button type="button" class="coach-sub-btn active" id="csub-btn-drills" data-action="switch-coach-tab" data-sub="drills">1. 功課規劃</button>
+        <button type="button" class="coach-sub-btn" id="csub-btn-reviews" data-action="switch-coach-tab" data-sub="reviews">2. 日誌批改與蓋章</button>
+        <button type="button" class="coach-sub-btn" id="csub-btn-rewards" data-action="switch-coach-tab" data-sub="rewards">3. 獎品規劃</button>
+        <button type="button" class="coach-sub-btn" id="csub-btn-students" data-action="switch-coach-tab" data-sub="students">4. 票券核銷與學員</button>
+        <button type="button" class="coach-sub-btn" id="csub-btn-settings" data-action="switch-coach-tab" data-sub="settings">5. 系統與全面重置</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- 後台分頁 1：功課規劃 -->
+        <div class="coach-panel active" id="cpanel-drills">
+          <div class="card" style="background:#FFFBEB;border-color:#FDE68A;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13px;font-weight:900;color:#92400E;">每日功課完成狀態重置</div>
+              <div style="font-size:11px;color:#B45309;">清除所有學員今日勾選狀態，重新開始新的一天</div>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" data-action="reset-daily-tasks">一鍵重置今日功課</button>
+          </div>
+
+          <div class="card" style="background:#F6FBF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:13px;color:#047857;" id="drill-form-title">＋ 新增自主訓練項目</strong>
+              <button type="button" class="btn btn-sm" id="btn-cancel-drill-edit" data-action="cancel-edit-drill" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="edit-drill-id" value="" />
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">訓練項目名稱</label>
+                <input type="text" class="input-ctrl" id="cd-title" placeholder="例：對牆平抽球" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">目標次數 / 時間</label>
+                <input type="text" class="input-ctrl" id="cd-target" placeholder="例：每天 3 組 × 20 下" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">分類</label>
+                <select class="select-ctrl" id="cd-cat">
+                  <option value="手感">手感</option>
+                  <option value="步法">步法</option>
+                  <option value="揮拍">揮拍</option>
+                  <option value="體能">體能</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">獎勵點數</label>
+                <input type="number" class="input-ctrl" id="cd-pts" value="25" min="5" step="5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">教練重點口訣</label>
+              <input type="text" class="input-ctrl" id="cd-mantra" placeholder="例：舉拍在胸前，手腕輕輕彈，眼睛盯緊球！" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">動作步驟拆解（每行一個步驟）</label>
+              <textarea class="textarea-ctrl" id="cd-steps" rows="2" placeholder="1. 做好準備姿勢&#10;2. 完成目標次數"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" data-action="save-drill">儲存訓練項目</button>
+          </div>
+
+          <h4 style="font-size:13px;font-weight:900;margin:14px 0 8px;">現有訓練項目清單</h4>
+          <div id="coach-drills-list"></div>
+        </div>
+
+        <!-- 後台分頁 2：日誌批改與蓋章 -->
+        <div class="coach-panel" id="cpanel-reviews">
+          <div style="margin-bottom:10px;font-size:12px;color:#64748B;font-weight:700;">
+            檢視所有學員的訓練日期與練球心得，填寫教練評語並蓋認證章（可額外加發獎勵點數）：
+          </div>
+          <div id="coach-reviews-list"></div>
+        </div>
+
+        <!-- 後台分頁 3：獎品規劃 -->
+        <div class="coach-panel" id="cpanel-rewards">
+          <div class="card" style="background:#F6FBF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:13px;color:#047857;" id="reward-form-title">＋ 新增禮物商店獎品</strong>
+              <button type="button" class="btn btn-sm" id="btn-cancel-reward-edit" data-action="cancel-edit-reward" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="edit-reward-id" value="" />
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">獎品名稱</label>
+                <input type="text" class="input-ctrl" id="cr-name" placeholder="例：吸汗防滑握把布" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">所需點數</label>
+                <input type="number" class="input-ctrl" id="cr-cost" value="100" min="10" step="10" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">圖示表情</label>
+                <select class="select-ctrl" id="cr-emoji">
+                  <option value="🏸">🏸 羽球 / 球筒</option>
+                  <option value="🎗️">🎗️ 防滑握把布</option>
+                  <option value="⚡">⚡ 教練 1 對 1 特訓</option>
+                  <option value="🔑">🔑 羽球造型鑰匙圈</option>
+                  <option value="🥤">🥤 運動飲料兌換券</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">標籤文字</label>
+                <input type="text" class="input-ctrl" id="cr-tag" value="目標獎勵" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" data-action="save-reward">儲存獎品設定</button>
+          </div>
+
+          <h4 style="font-size:13px;font-weight:900;margin:14px 0 8px;">禮物商店獎品列表</h4>
+          <div id="coach-rewards-list"></div>
+        </div>
+
+        <!-- 後台分頁 4：票券核銷與學員 -->
+        <div class="coach-panel" id="cpanel-students">
+          <h4 style="font-size:13px;font-weight:900;margin:0 0 8px;">🎟️ 學員電子兌換券核銷</h4>
+          <div id="coach-vouchers-list" style="margin-bottom:18px;"></div>
+
+          <h4 style="font-size:13px;font-weight:900;margin:0 0 8px;">👦 學員管理與手動調整點數</h4>
+          <div class="card" style="background:#F6FBF9;">
+            <div class="grid-2">
+              <input type="text" class="input-ctrl" id="new-stu-name" placeholder="新學員名字或暱稱" />
+              <div style="display:flex;gap:8px;">
+                <select class="select-ctrl" id="new-stu-avatar">
+                  <option value="🐦">🐦 羽球小鳥</option>
+                  <option value="🦊">🦊 敏捷小狐狸</option>
+                  <option value="🐯">🐯 活力小老虎</option>
+                  <option value="🐼">🐼 穩健小熊貓</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" data-action="add-student" style="white-space:nowrap;">＋ 新增</button>
+              </div>
+            </div>
+          </div>
+          <div id="coach-students-list"></div>
+        </div>
+
+        <!-- 後台分頁 5：系統與全面重置 -->
+        <div class="coach-panel" id="cpanel-settings">
+          <div class="card" style="background:#F6FBF9;">
+            <label class="form-label">☁️ 雲端同步狀態與手動同步</label>
+            <p style="font-size:12px;color:#334155;margin:0 0 10px;" id="ui-cloud-detail">檢查雲端連線狀態中...</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="trigger-cloud-sync">立即同步雲端</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="export-json-backup">匯出 JSON 備份</button>
+              <label class="btn btn-soft btn-sm btn-label" style="margin:0;">
+                匯入 JSON 備份
+                <input type="file" id="input-import-json" accept="application/json,.json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card" style="background:#F6FBF9;">
+            <label class="form-label">修改教練／家長後台 4 位數 PIN 碼</label>
+            <div style="display:flex;gap:8px;">
+              <input type="password" class="input-ctrl" id="new-pin-input" maxlength="4" inputmode="numeric" placeholder="輸入新 4 位數字密碼" />
+              <button type="button" class="btn btn-primary" data-action="update-pin" style="white-space:nowrap;">更新密碼</button>
+            </div>
+          </div>
+
+          <div class="card" style="background:#FFF1F2;border-color:#FECDD3;">
+            <div style="font-size:13px;font-weight:900;color:#E11D48;margin-bottom:6px;">全面清空並重新規劃</div>
+            <p style="font-size:12px;color:#9F1239;margin:0 0 10px;">清除所有學員帳號、訓練功課、日誌、獎品與票券，回到空白規劃起點：</p>
+            <button type="button" class="btn btn-danger btn-block" data-action="reset-all-blank">全面重置為空白規劃狀態</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 核心 JavaScript + 雲端同步與本機備援 ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    (function () {
+      'use strict';
+
+      var PROJECT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBy_u2lG2o7fqU8aeMFwS00Rz_oBU_2f8s",
+        authDomain: "bmt871224.firebaseapp.com",
+        projectId: "bmt871224",
+        storageBucket: "bmt871224.firebasestorage.app",
+        messagingSenderId: "520280629873",
+        appId: "1:520280629873:web:772467cdf88d3ecc4d71d0",
+        measurementId: "G-W1VWG0EZ1J"
+      };
+
+      var AVATAR_OPTIONS = ['🐦', '🦊', '🐯', '🐼', '🐰', '🦁', '🐶', '🐱'];
+      var TITLE_OPTIONS = ['羽球新星', '敏捷快腿', '重砲小將', '網前精靈', '控球大師', '全能小將', '努力之星'];
+
+      // ==================== A. 沙盒安全儲存層 ====================
+      var SafeStorage = (function () {
+        var memoryStore = {};
+        var isPersistent = false;
+        try {
+          var testKey = '__bdm_reset_test__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          isPersistent = true;
+        } catch (e) {
+          isPersistent = false;
+        }
+
+        return {
+          isPersistent: isPersistent,
+          getItem: function (key) {
+            if (isPersistent) {
+              try {
+                return window.localStorage.getItem(key);
+              } catch (e) {
+                return memoryStore[key] || null;
+              }
+            }
+            return memoryStore[key] || null;
+          },
+          setItem: function (key, val) {
+            memoryStore[key] = String(val);
+            if (isPersistent) {
+              try {
+                window.localStorage.setItem(key, String(val));
+              } catch (e) {}
+            }
+          }
+        };
+      })();
+
+      // ==================== B. 雲端同步引擎（Firestore + 本機備援） ====================
+      var CloudSync = {
+        enabled: false,
+        statusText: '本機模式・可點擊同步',
+        detailText: '目前使用本機安全儲存運作，若環境提供雲端設定將自動連線。',
+        db: null,
+        docRef: null,
+        userId: null,
+        unsubscribe: null,
+        suppressNextSnapshot: false,
+        saveTimer: null
+      };
+
+      function normalizeState(parsed) {
+        var today = getTodayISO();
+        if (!parsed || !Array.isArray(parsed.students)) return createBlankState();
+        parsed.students.forEach(function (s) {
+          if (s.lastActiveDate !== today) {
+            s.completedTodayIds = [];
+            s.lastActiveDate = today;
+          }
+          s.journal = Array.isArray(s.journal) ? s.journal : [];
+          s.vouchers = Array.isArray(s.vouchers) ? s.vouchers : [];
+          s.pin = s.pin || '';
+          s.points = Number(s.points || 0);
+        });
+        parsed.drills = Array.isArray(parsed.drills) ? parsed.drills : [];
+        parsed.rewards = Array.isArray(parsed.rewards) ? parsed.rewards : [];
+        parsed.coachPin = /^\d{4}$/.test(String(parsed.coachPin || '')) ? String(parsed.coachPin) : '1234';
+        if (parsed.students.length > 0 && !parsed.students.some(function (s) { return s.id === parsed.activeStudentId; })) {
+          parsed.activeStudentId = parsed.students[0].id;
+        }
+        return parsed;
+      }
+
+      function updateCloudIndicator() {
+        var dot = document.getElementById('ui-cloud-dot');
+        var statusEl = document.getElementById('ui-storage-status');
+        var detailEl = document.getElementById('ui-cloud-detail');
+        if (statusEl) statusEl.textContent = CloudSync.statusText;
+        if (dot) {
+          dot.style.background = CloudSync.enabled ? '#10B981' : '#F59E0B';
+        }
+        if (detailEl) {
+          detailEl.textContent = CloudSync.detailText + (CloudSync.userId ? '（帳號代碼：' + CloudSync.userId + '）' : '');
+        }
+      }
+
+      async function pushStateToCloud(silent) {
+        if (!CloudSync.enabled || !CloudSync.docRef || !CloudSync.userId) return;
+        try {
+          CloudSync.suppressNextSnapshot = true;
+          await setDoc(CloudSync.docRef, {
+            payloadJson: JSON.stringify(state),
+            updatedAt: new Date().toISOString(),
+            ownerUid: CloudSync.userId
+          }, { merge: true });
+          CloudSync.statusText = '雲端已同步';
+          CloudSync.detailText = '已與雲端資料庫完成同步（' + getNowTime() + '）。';
+          updateCloudIndicator();
+          if (!silent) showToast('已將最新訓練資料同步至雲端！');
+        } catch (err) {
+          CloudSync.suppressNextSnapshot = false;
+          CloudSync.statusText = '離線暫存・本機安全中';
+          CloudSync.detailText = '目前無法連線至雲端，資料已安全存於本機並將在恢復連線時同步。';
+          updateCloudIndicator();
+          if (!silent) showToast('目前離線中，已先儲存於本機', true);
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!CloudSync.enabled) return;
+        if (CloudSync.saveTimer) clearTimeout(CloudSync.saveTimer);
+        CloudSync.saveTimer = setTimeout(function () {
+          pushStateToCloud(true);
+        }, 350);
+      }
+
+      async function initCloudSync() {
+        try {
+          var rawConfig = typeof __firebase_config !== 'undefined' && __firebase_config ? __firebase_config : PROJECT_FIREBASE_CONFIG;
+          var firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+          if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
+            throw new Error('Invalid Firebase Config');
+          }
+
+          var appId = typeof __app_id !== 'undefined' && __app_id
+            ? String(__app_id)
+            : String(firebaseConfig.appId || firebaseConfig.projectId || 'bmt871224');
+          var app = initializeApp(firebaseConfig);
+          var auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          var user = auth.currentUser;
+          if (!user) throw new Error('Auth user unavailable');
+
+          CloudSync.userId = user.uid;
+          CloudSync.db = getFirestore(app);
+          CloudSync.docRef = doc(CloudSync.db, 'artifacts', appId, 'users', user.uid, 'badmintonPlanner', 'mainState');
+          CloudSync.enabled = true;
+          CloudSync.statusText = '雲端同步中・' + firebaseConfig.projectId;
+          CloudSync.detailText = '已連線至 Firebase 專案（' + firebaseConfig.projectId + '），支援即時同步與跨裝置更新。';
+          updateCloudIndicator();
+
+          var snap = await getDoc(CloudSync.docRef);
+          if (snap.exists() && snap.data() && snap.data().payloadJson) {
+            var cloudParsed = normalizeState(JSON.parse(snap.data().payloadJson));
+            state = cloudParsed;
+            SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+          } else {
+            await pushStateToCloud(true);
+          }
+
+          if (CloudSync.unsubscribe) CloudSync.unsubscribe();
+          CloudSync.unsubscribe = onSnapshot(CloudSync.docRef, function (docSnap) {
+            if (CloudSync.suppressNextSnapshot) {
+              CloudSync.suppressNextSnapshot = false;
+              return;
+            }
+            if (docSnap.exists() && docSnap.data() && docSnap.data().payloadJson) {
+              try {
+                var incoming = normalizeState(JSON.parse(docSnap.data().payloadJson));
+                state = incoming;
+                SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+              } catch (e) {}
+            }
+          }, function () {
+            CloudSync.statusText = '雲端監聽中斷・本機備援';
+            updateCloudIndicator();
+          });
+        } catch (err) {
+          CloudSync.enabled = false;
+          CloudSync.statusText = SafeStorage.isPersistent ? '本機備援模式' : '預覽模式';
+          CloudSync.detailText = '雲端連線未啟用或暫時無法使用，已自動切換為本機安全儲存，完全不影響操作。';
+          updateCloudIndicator();
+        }
+      }
+
+      // ==================== C. 日期與字串工具 ====================
+      var WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+      function getTodayISO() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function formatChineseDate(iso) {
+        var parts = String(iso || getTodayISO()).split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WEEKDAYS[d.getDay()];
+      }
+
+      function formatSlashDate(iso) {
+        var parts = String(iso || getTodayISO()).split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day + ' ' + WEEKDAYS[d.getDay()];
+      }
+
+      function getNowTime() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function makeDemoPhotoDataUrl(label) {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260">' +
+          '<rect width="480" height="260" rx="20" fill="#ECFDF5"/>' +
+          '<circle cx="240" cy="110" r="52" fill="#D1FAE5" stroke="#10B981" stroke-width="4"/>' +
+          '<text x="240" y="122" font-size="44" text-anchor="middle">🏸</text>' +
+          '<text x="240" y="192" font-family="sans-serif" font-size="18" font-weight="bold" fill="#047857" text-anchor="middle">' + esc(label) + '</text>' +
+          '<text x="240" y="220" font-family="sans-serif" font-size="13" fill="#059669" text-anchor="middle">居家自主訓練打卡認證照</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      // ==================== D. 空白全新規劃資料庫 ====================
+      var STORAGE_KEY = 'badminton_kids_fresh_plan_v1';
+
+      function createBlankState() {
+        return {
+          coachPin: '1234',
+          activeStudentId: '',
+          students: [],
+          drills: [],
+          rewards: []
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = SafeStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            return normalizeState(JSON.parse(raw));
+          }
+        } catch (e) {}
+        return createBlankState();
+      }
+
+      var state = loadState();
+      var currentTab = 'tasks';
+      var voucherFilter = 'unused';
+      var journalMonthFilter = 'ALL';
+      var activeDrillId = null;
+      var tempTaskPhoto = '';
+      var tempJournalPhoto = '';
+      var pinBuffer = '';
+      var isCoachUnlocked = false;
+      var currentCoachSub = 'drills';
+
+      // 學員帳號管理狀態
+      var accModalMode = 'switch';
+      var newAccAvatar = AVATAR_OPTIONS[0];
+      var newAccTitle = TITLE_OPTIONS[0];
+      var editAccAvatar = AVATAR_OPTIONS[0];
+      var editAccTitle = TITLE_OPTIONS[0];
+
+      // 學員 PIN 鎖驗證狀態
+      var pendingSwitchStudentId = null;
+      var spinBuffer = '';
+
+      function saveState() {
+        try {
+          SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        scheduleCloudPush();
+      }
+
+      function getActiveStudent() {
+        if (!state.students || state.students.length === 0) return null;
+        for (var i = 0; i < state.students.length; i++) {
+          if (state.students[i].id === state.activeStudentId) return state.students[i];
+        }
+        state.activeStudentId = state.students[0].id;
+        return state.students[0];
+      }
+
+      function showToast(msg, isWarn) {
+        var box = document.getElementById('toast-box');
+        if (!box) return;
+        var el = document.createElement('div');
+        el.className = 'toast-msg' + (isWarn ? ' warn' : '');
+        el.textContent = (isWarn ? '💡 ' : '🏸 ') + msg;
+        box.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2600);
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function compressImage(file, cb) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 600;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL('image/jpeg', 0.68));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ==================== E. 動態 SVG 教練動作示意圖 ====================
+      function getCoachAnimSVG(type) {
+        if (type === 'step') {
+          return '<svg viewBox="0 0 240 120" width="240" height="120">' +
+            '<rect x="30" y="12" width="180" height="96" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>' +
+            '<line x1="55" y1="25" x2="185" y2="95" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5"/>' +
+            '<line x1="185" y1="25" x2="55" y2="95" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5"/>' +
+            '<line x1="45" y1="60" x2="195" y2="60" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5"/>' +
+            '<g class="anim-step"><circle cx="120" cy="60" r="16" fill="#ECFCCB" stroke="#1E293B" stroke-width="2.5"/>' +
+            '<text x="120" y="64" font-size="11" font-weight="bold" text-anchor="middle" fill="#1E293B">步法</text></g></svg>';
+        }
+        if (type === 'jump') {
+          return '<svg viewBox="0 0 240 120" width="240" height="120">' +
+            '<line x1="40" y1="106" x2="200" y2="106" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M78 60 Q120 116 162 60" fill="none" stroke="#10B981" stroke-width="3"/>' +
+            '<g class="anim-jump"><circle cx="120" cy="38" r="11" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>' +
+            '<rect x="108" y="51" width="24" height="26" rx="8" fill="#34D399" stroke="#1E293B" stroke-width="2.5"/>' +
+            '<line x1="114" y1="77" x2="112" y2="98" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="126" y1="77" x2="128" y2="98" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/></g></svg>';
+        }
+        return '<svg viewBox="0 0 240 120" width="240" height="120">' +
+          '<rect x="195" y="12" width="10" height="96" rx="5" fill="#A7F3D0"/>' +
+          '<circle cx="50" cy="40" r="11" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>' +
+          '<rect x="40" y="53" width="20" height="32" rx="8" fill="#10B981" stroke="#1E293B" stroke-width="2.5"/>' +
+          '<g class="anim-racket"><line x1="50" y1="72" x2="80" y2="42" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>' +
+          '<ellipse cx="90" cy="32" rx="10" ry="14" transform="rotate(42 90 32)" fill="#ECFCCB" stroke="#1E293B" stroke-width="2.5"/></g>' +
+          '<g class="anim-ball"><circle cx="105" cy="56" r="5" fill="#84CC16" stroke="#1E293B" stroke-width="2"/></g></svg>';
+      }
+
+      // ==================== F. 畫面渲染函式 ====================
+      function renderHeader() {
+        var stu = getActiveStudent();
+        var today = getTodayISO();
+        var activeDrills = state.drills.filter(function (d) { return d.active !== false; });
+        var doneCount = stu
+          ? activeDrills.filter(function (d) { return (stu.completedTodayIds || []).indexOf(d.id) !== -1; }).length
+          : 0;
+
+        document.getElementById('ui-today-date').textContent = formatChineseDate(today);
+        updateCloudIndicator();
+
+        if (stu) {
+          document.getElementById('ui-student-avatar').textContent = stu.avatar || '🐦';
+          document.getElementById('ui-student-name').textContent = stu.name;
+          document.getElementById('ui-student-title').textContent = stu.title || '羽球新星';
+          document.getElementById('ui-student-hint').textContent = (stu.pin ? '🔒 已設鎖・' : '') + '點擊切換或管理帳號';
+          document.getElementById('ui-student-points').textContent = Number(stu.points || 0);
+          document.getElementById('ui-store-points').textContent = Number(stu.points || 0);
+        } else {
+          document.getElementById('ui-student-avatar').textContent = '🏸';
+          document.getElementById('ui-student-name').textContent = '尚未建立學員';
+          document.getElementById('ui-student-title').textContent = '待建立';
+          document.getElementById('ui-student-hint').textContent = '點擊建立小將帳號或前往後台';
+          document.getElementById('ui-student-points').textContent = '0';
+          document.getElementById('ui-store-points').textContent = '0';
+        }
+
+        document.getElementById('ui-daily-count').textContent = '今日完成 ' + doneCount + ' / ' + activeDrills.length + ' 項';
+
+        var pts = stu ? Number(stu.points || 0) : 0;
+        var activeRewards = state.rewards.filter(function (r) { return r.active !== false; }).sort(function (a, b) { return a.cost - b.cost; });
+
+        if (activeRewards.length === 0) {
+          document.getElementById('ui-progress-fill').style.width = '0%';
+          document.getElementById('ui-progress-pct').textContent = '0%';
+          document.getElementById('ui-next-reward-hint').textContent = '尚未設定禮物商店獎品';
+          document.getElementById('ui-progress-label').textContent = '可至「教練後台 → 獎品規劃」新增獎品';
+        } else {
+          var nextRew = activeRewards.find(function (r) { return r.cost > pts; }) || activeRewards[activeRewards.length - 1];
+          var pct = Math.min(100, Math.round((pts / nextRew.cost) * 100));
+          document.getElementById('ui-progress-fill').style.width = pct + '%';
+          document.getElementById('ui-progress-pct').textContent = pct + '%';
+          if (pts >= nextRew.cost) {
+            document.getElementById('ui-next-reward-hint').textContent = '已達標「' + nextRew.name + '」門檻！';
+            document.getElementById('ui-progress-label').textContent = '點數已達目標獎品門檻';
+          } else {
+            document.getElementById('ui-next-reward-hint').textContent = '再集 ' + (nextRew.cost - pts) + ' 點換「' + nextRew.name + '」';
+            document.getElementById('ui-progress-label').textContent = '目標獎品：' + nextRew.name + '（' + nextRew.cost + ' 點）';
+          }
+        }
+
+        var hasUnusedVoucher = stu ? (stu.vouchers || []).some(function (v) { return !v.used; }) : false;
+        document.getElementById('dot-vouchers').style.display = hasUnusedVoucher ? 'block' : 'none';
+
+        var hasCoachReply = stu ? (stu.journal || []).some(function (j) { return Boolean(j.coachComment); }) : false;
+        document.getElementById('dot-journal').style.display = hasCoachReply ? 'block' : 'none';
+      }
+
+      function renderTasks() {
+        var stu = getActiveStudent();
+        var catFilter = document.getElementById('ui-cat-filter').value;
+        var list = state.drills.filter(function (d) {
+          if (d.active === false) return false;
+          if (catFilter !== 'ALL' && d.category !== catFilter) return false;
+          return true;
+        });
+
+        var container = document.getElementById('ui-tasks-container');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="empty-plan-card">' +
+            '<div style="font-size:34px;margin-bottom:8px;">🏸</div>' +
+            '<div style="font-size:15px;font-weight:900;margin-bottom:6px;">目前尚未安排自主訓練功課</div>' +
+            '<p style="font-size:12px;color:#64748B;margin:0 0 14px;">家長或教練可點擊右上角「教練後台」→「1. 功課規劃」，為小將建立專屬訓練項目。</p>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="open-coach-gate">前往規劃訓練功課</button>' +
+          '</div>';
+          return;
+        }
+
+        var catEmojiMap = { '手感': '🎯', '步法': '👟', '揮拍': '🏸', '體能': '⚡' };
+        container.innerHTML = list.map(function (d) {
+          var isDone = stu ? ((stu.completedTodayIds || []).indexOf(d.id) !== -1) : false;
+          var icon = catEmojiMap[d.category] || '🏸';
+          return '<div class="drill-card ' + (isDone ? 'done' : '') + '" data-action="open-task" data-id="' + esc(d.id) + '">' +
+            '<div class="drill-left">' +
+              '<div class="drill-icon-box">' + icon + '</div>' +
+              '<div>' +
+                '<div class="drill-tags">' +
+                  '<span class="cat-pill">' + esc(d.category) + '</span>' +
+                  '<span class="pts-pill">+' + Number(d.points) + ' 點</span>' +
+                '</div>' +
+                '<h3 class="drill-title">' + esc(d.title) + '</h3>' +
+                '<p class="drill-target">目標：' + esc(d.target) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="status-chip ' + (isDone ? 'done' : 'todo') + '">' +
+              (isDone ? '✅ 已完成' : '去訓練 ›') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderJournal() {
+        var stu = getActiveStudent();
+        var entries = stu
+          ? (stu.journal || []).slice().sort(function (a, b) {
+              return String(b.trainDate || '').localeCompare(String(a.trainDate || ''));
+            })
+          : [];
+
+        var months = [];
+        entries.forEach(function (item) {
+          if (item.trainDate && item.trainDate.length >= 7) {
+            var m = item.trainDate.slice(0, 7);
+            if (months.indexOf(m) === -1) months.push(m);
+          }
+        });
+        if (journalMonthFilter !== 'ALL' && months.indexOf(journalMonthFilter) === -1) {
+          journalMonthFilter = 'ALL';
+        }
+
+        var monthBar = document.getElementById('ui-journal-month-bar');
+        var pillsHtml = '<button type="button" class="pill-filter ' + (journalMonthFilter === 'ALL' ? 'active' : '') + '" data-action="filter-journal-month" data-month="ALL">全部日期 (' + entries.length + ')</button>';
+        months.forEach(function (m) {
+          var parts = m.split('-');
+          pillsHtml += '<button type="button" class="pill-filter ' + (journalMonthFilter === m ? 'active' : '') + '" data-action="filter-journal-month" data-month="' + esc(m) + '">' + parts[0] + '年' + Number(parts[1]) + '月</button>';
+        });
+        monthBar.innerHTML = pillsHtml;
+
+        var filtered = entries.filter(function (item) {
+          if (journalMonthFilter === 'ALL') return true;
+          return String(item.trainDate || '').indexOf(journalMonthFilter) === 0;
+        });
+
+        var container = document.getElementById('ui-journal-container');
+        if (!stu) {
+          container.innerHTML = '<div class="empty-plan-card">' +
+            '<div style="font-size:32px;margin-bottom:6px;">📓</div>' +
+            '<div style="font-size:14px;font-weight:900;margin-bottom:6px;">請先建立學員帳號</div>' +
+            '<p style="font-size:12px;color:#64748B;margin:0 0 12px;">建立小將帳號後，就能開始記錄訓練日期與練球心得。</p>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="open-account-modal" data-mode="create">＋ 建立我的帳號</button>' +
+          '</div>';
+          return;
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-plan-card">' +
+            '<div style="font-size:32px;margin-bottom:6px;">📓</div>' +
+            '<div style="font-size:14px;font-weight:900;margin-bottom:4px;">' + esc(stu.name) + ' 目前沒有訓練日誌紀錄</div>' +
+            '<p style="font-size:12px;color:#64748B;margin:0 0 12px;">完成「今日功課」打卡，或點擊右上角「＋ 寫新日誌」選擇日期記錄心得吧！</p>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="open-new-journal">＋ 寫第一篇日誌</button>' +
+          '</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (item) {
+          var dateStr = formatSlashDate(item.trainDate) + (item.timeStr ? ' ' + item.timeStr : '');
+          var hasReply = Boolean(item.coachComment && item.coachComment.trim());
+          var photoHtml = '';
+          if (item.photo) {
+            photoHtml = '<div style="margin-top:10px;">' +
+              '<button type="button" class="btn btn-soft btn-sm" data-action="toggle-journal-photo" data-id="' + esc(item.id) + '">🖼️ 檢視 / 收合練習照片</button>' +
+              '<div class="journal-photo-wrap" id="jphoto-' + esc(item.id) + '" style="display:none;">' +
+                '<img src="' + item.photo + '" alt="練習照片" />' +
+              '</div>' +
+            '</div>';
+          }
+
+          return '<article class="card">' +
+            '<div class="journal-header">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="journal-date-badge">📅 ' + esc(dateStr) + '</span>' +
+                  (Number(item.points) > 0 ? '<span class="pts-pill">+' + Number(item.points) + ' 點</span>' : '') +
+                '</div>' +
+                '<h3 style="margin:6px 0 0;font-size:15px;font-weight:900;">' + esc(item.drillTitle) + '</h3>' +
+              '</div>' +
+              (item.stamped
+                ? '<div class="coach-stamp">教練認證・已蓋章</div>'
+                : '<span style="font-size:11px;font-weight:800;color:#64748B;background:#F1F5F9;padding:4px 9px;border-radius:999px;">等待教練評語</span>') +
+            '</div>' +
+
+            '<div class="note-box">' +
+              '<div class="note-box-head">' +
+                '<span>✍️ ' + esc(stu.name) + ' 的練習心得</span>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-action="open-edit-journal" data-id="' + esc(item.id) + '">編輯日期 / 心得</button>' +
+              '</div>' +
+              '<p class="note-text">' + esc(item.note || '認真完成自主訓練！') + '</p>' +
+            '</div>' +
+
+            photoHtml +
+
+            '<div class="coach-reply-box ' + (hasReply || item.stamped ? 'has-reply' : '') + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+                '<span style="font-size:12px;font-weight:900;color:' + (hasReply || item.stamped ? '#92400E' : '#64748B') + ';">🏅 教練評語與認證</span>' +
+                (item.reviewedAt ? '<span style="font-size:10px;color:#B45309;font-weight:700;">' + esc(item.reviewedAt) + '</span>' : '') +
+              '</div>' +
+              '<p style="margin:0;font-size:12px;line-height:1.5;color:' + (hasReply ? '#1E293B' : '#64748B') + ';font-weight:' + (hasReply ? '700' : '400') + ';">' +
+                (hasReply ? esc(item.coachComment) : '等待教練寫評語中... 上課時記得請教練幫你批改與蓋章！') +
+              '</p>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderRewards() {
+        var stu = getActiveStudent();
+        var pts = stu ? Number(stu.points || 0) : 0;
+        var list = state.rewards.filter(function (r) { return r.active !== false; });
+        var container = document.getElementById('ui-rewards-container');
+
+        if (list.length === 0) {
+          container.innerHTML = '<div class="empty-plan-card" style="grid-column:1/-1;">' +
+            '<div style="font-size:32px;margin-bottom:6px;">🎁</div>' +
+            '<div style="font-size:14px;font-weight:900;margin-bottom:6px;">禮物商店尚未上架獎品</div>' +
+            '<p style="font-size:12px;color:#64748B;margin:0 0 12px;">家長或教練可在「教練後台 → 3. 獎品規劃」新增想要的獎勵項目。</p>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="open-coach-gate">前往規劃禮物商店</button>' +
+          '</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (r) {
+          var canBuy = Boolean(stu) && pts >= r.cost;
+          return '<div class="reward-card">' +
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<span class="cat-pill">' + esc(r.tag || '精選獎勵') + '</span>' +
+                '<strong style="font-size:13px;color:#059669;">' + Number(r.cost) + ' 點</strong>' +
+              '</div>' +
+              '<div class="reward-emoji">' + esc(r.emoji || '🎁') + '</div>' +
+              '<h3 style="margin:6px 0 0;font-size:14px;font-weight:900;text-align:center;">' + esc(r.name) + '</h3>' +
+            '</div>' +
+            '<button type="button" class="btn ' + (canBuy ? 'btn-primary' : '') + ' btn-block" ' + (canBuy ? '' : 'disabled') + ' data-action="redeem-reward" data-id="' + esc(r.id) + '">' +
+              (!stu ? '請先建立帳號' : (canBuy ? '🎁 立即兌換' : '還差 ' + (r.cost - pts) + ' 點')) +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderVouchers() {
+        var stu = getActiveStudent();
+        var list = stu
+          ? (stu.vouchers || []).filter(function (v) { return voucherFilter === 'unused' ? !v.used : v.used; })
+          : [];
+
+        var container = document.getElementById('ui-vouchers-container');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:13px;padding:28px 16px;">' +
+            (voucherFilter === 'unused' ? '目前沒有待核銷的電子票券，累積點數後可至禮物商店兌換！' : '尚無已核銷的票券紀錄。') +
+          '</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (v) {
+          return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;' + (v.used ? 'opacity:0.7;' : 'border-color:#6EE7B7;') + '">' +
+            '<div style="display:flex;align-items:center;gap:12px;min-width:0;">' +
+              '<div class="drill-icon-box">' + esc(v.emoji || '🎟️') + '</div>' +
+              '<div>' +
+                '<h4 style="margin:0;font-size:14px;font-weight:900;">' + esc(v.rewardName) + '</h4>' +
+                '<div style="font-size:12px;font-family:monospace;font-weight:800;color:#047857;margin-top:2px;">核銷碼：' + esc(v.code) + '</div>' +
+                '<div style="font-size:11px;color:#64748B;margin-top:2px;">兌換日期：' + esc(v.redeemedAt) + (v.usedAt ? '｜核銷：' + esc(v.usedAt) : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="status-chip ' + (v.used ? 'done' : 'todo') + '" style="' + (v.used ? 'background:#F1F5F9;color:#64748B;border:none;' : '') + '">' +
+              (v.used ? '已核銷領獎' : '待教練核銷') +
+            '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      // ==================== F. 學員自主帳號管理彈窗渲染 ====================
+      function renderPickerGroup(containerId, options, selectedVal, actionName, isAvatar) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = options.map(function (opt) {
+          var sel = opt === selectedVal;
+          var cls = isAvatar ? ('avatar-opt' + (sel ? ' selected' : '')) : ('title-chip-opt' + (sel ? ' selected' : ''));
+          return '<button type="button" class="' + cls + '" data-action="' + esc(actionName) + '" data-val="' + esc(opt) + '">' + esc(opt) + '</button>';
+        }).join('');
+      }
+
+      function syncAccountModalUI() {
+        ['switch', 'create', 'edit'].forEach(function (m) {
+          document.getElementById('acc-tab-' + m).classList.toggle('active', accModalMode === m);
+          document.getElementById('acc-panel-' + m).style.display = (accModalMode === m) ? 'block' : 'none';
+        });
+
+        var curr = getActiveStudent();
+        var listEl = document.getElementById('ui-student-list');
+        if (state.students.length === 0) {
+          listEl.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:13px;">' +
+            '目前還沒有任何學員帳號。<br/>請點上方「＋ 新增我的帳號」建立第一位小將！' +
+          '</div>';
+        } else {
+          listEl.innerHTML = state.students.map(function (s) {
+            var active = curr && s.id === curr.id;
+            return '<div class="card" data-action="select-student" data-id="' + esc(s.id) + '" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;' + (active ? 'border-color:#10B981;background:#ECFDF5;' : '') + '">' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<div class="avatar-circle">' + esc(s.avatar || '🐦') + '</div>' +
+                '<div>' +
+                  '<strong style="font-size:14px;">' + esc(s.name) + (active ? ' (目前使用)' : '') + (s.pin ? ' 🔒' : '') + '</strong>' +
+                  '<div style="font-size:11px;color:#64748B;">' + esc(s.title || '羽球新星') + '・日誌 ' + (s.journal || []).length + ' 篇</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="pts-pill">' + Number(s.points || 0) + ' 點</span>' +
+            '</div>';
+          }).join('');
+        }
+
+        renderPickerGroup('acc-new-avatar-picker', AVATAR_OPTIONS, newAccAvatar, 'pick-new-avatar', true);
+        renderPickerGroup('acc-new-title-picker', TITLE_OPTIONS, newAccTitle, 'pick-new-title', false);
+
+        var editEmpty = document.getElementById('acc-edit-empty-hint');
+        var editWrap = document.getElementById('acc-edit-form-wrap');
+        document.getElementById('acc-delete-confirm-box').style.display = 'none';
+        document.getElementById('btn-acc-delete-step1').style.display = 'inline-flex';
+
+        if (!curr) {
+          editEmpty.style.display = 'block';
+          editWrap.style.display = 'none';
+        } else {
+          editEmpty.style.display = 'none';
+          editWrap.style.display = 'block';
+          document.getElementById('acc-edit-name').value = curr.name || '';
+          document.getElementById('acc-edit-pin').value = curr.pin || '';
+          renderPickerGroup('acc-edit-avatar-picker', AVATAR_OPTIONS, editAccAvatar, 'pick-edit-avatar', true);
+          renderPickerGroup('acc-edit-title-picker', TITLE_OPTIONS, editAccTitle, 'pick-edit-title', false);
+        }
+      }
+
+      function openAccountModal(mode) {
+        accModalMode = mode || 'switch';
+        var curr = getActiveStudent();
+        newAccAvatar = AVATAR_OPTIONS[0];
+        newAccTitle = TITLE_OPTIONS[0];
+        document.getElementById('acc-new-name').value = '';
+        document.getElementById('acc-new-pin').value = '';
+
+        if (curr) {
+          editAccAvatar = curr.avatar || AVATAR_OPTIONS[0];
+          editAccTitle = curr.title || TITLE_OPTIONS[0];
+        }
+        syncAccountModalUI();
+        openModal('modal-account');
+      }
+
+      // ==================== G. 教練後台渲染 ====================
+      function renderCoachConsole() {
+        if (!isCoachUnlocked) return;
+
+        var drillsBox = document.getElementById('coach-drills-list');
+        if (state.drills.length === 0) {
+          drillsBox.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:12px;">尚未新增訓練項目，請使用上方表單開始規劃。</div>';
+        } else {
+          drillsBox.innerHTML = state.drills.map(function (d) {
+            return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">' +
+              '<div style="min-width:0;">' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<strong style="font-size:13px;">' + esc(d.title) + '</strong>' +
+                  '<span class="cat-pill">' + esc(d.category) + '</span>' +
+                  '<span class="pts-pill">+' + Number(d.points) + ' 點</span>' +
+                  '<span style="font-size:11px;color:' + (d.active !== false ? '#059669' : '#94A3B8') + ';font-weight:800;">' + (d.active !== false ? '上架中' : '已下架') + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px;color:#64748B;margin-top:2px;">目標：' + esc(d.target) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-shrink:0;">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-action="edit-drill" data-id="' + esc(d.id) + '">編輯</button>' +
+                '<button type="button" class="btn btn-amber btn-sm" data-action="toggle-drill" data-id="' + esc(d.id) + '">' + (d.active !== false ? '下架' : '上架') + '</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-drill" data-id="' + esc(d.id) + '">刪除</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        var allEntries = [];
+        state.students.forEach(function (stu) {
+          (stu.journal || []).forEach(function (j) {
+            allEntries.push({ studentId: stu.id, studentName: stu.name, entry: j });
+          });
+        });
+        allEntries.sort(function (a, b) {
+          return String(b.entry.trainDate || '').localeCompare(String(a.entry.trainDate || ''));
+        });
+
+        var revBox = document.getElementById('coach-reviews-list');
+        if (allEntries.length === 0) {
+          revBox.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:13px;">目前尚無任何學員訓練日誌。</div>';
+        } else {
+          revBox.innerHTML = allEntries.map(function (row) {
+            var j = row.entry;
+            var dStr = formatSlashDate(j.trainDate) + (j.timeStr ? ' ' + j.timeStr : '');
+            return '<div class="card" style="background:#F8FEFB;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+                '<strong style="font-size:13px;">👦 ' + esc(row.studentName) + '・' + esc(j.drillTitle) + '</strong>' +
+                '<span class="cat-pill">' + (j.stamped ? '✅ 已認證蓋章' : '⏳ 待批改') + '</span>' +
+              '</div>' +
+              '<div style="font-size:11px;color:#059669;font-weight:800;margin-bottom:6px;">📅 訓練日期：' + esc(dStr) + '（獲得 ' + Number(j.points) + ' 點）</div>' +
+              '<div style="background:#FFFFFF;border:1px solid #D1FAE5;border-radius:12px;padding:9px 11px;font-size:12px;margin-bottom:10px;">' +
+                '<strong>學員心得：</strong>' + esc(j.note || '無') +
+              '</div>' +
+              '<div class="grid-2" style="margin-bottom:8px;">' +
+                '<input type="text" class="input-ctrl" id="rev-msg-' + esc(j.id) + '" value="' + esc(j.coachComment || '') + '" placeholder="輸入教練評語鼓勵孩子..." />' +
+                '<div style="display:flex;align-items:center;gap:6px;">' +
+                  '<span style="font-size:11px;font-weight:800;white-space:nowrap;">額外加點：</span>' +
+                  '<input type="number" class="input-ctrl" id="rev-bonus-' + esc(j.id) + '" value="0" min="0" step="5" />' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-action="approve-journal" data-sid="' + esc(row.studentId) + '" data-jid="' + esc(j.id) + '">' +
+                '🏅 送出評語並蓋認證章' +
+              '</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        var rewBox = document.getElementById('coach-rewards-list');
+        if (state.rewards.length === 0) {
+          rewBox.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:12px;">尚未新增獎品，請使用上方表單建立禮物商店項目。</div>';
+        } else {
+          rewBox.innerHTML = state.rewards.map(function (r) {
+            return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">' +
+              '<div>' +
+                '<strong style="font-size:13px;">' + esc(r.emoji || '🎁') + ' ' + esc(r.name) + '</strong>' +
+                '<div style="font-size:11px;color:#059669;font-weight:800;">所需點數：' + Number(r.cost) + ' 點・' + (r.active !== false ? '上架中' : '已下架') + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-action="edit-reward" data-id="' + esc(r.id) + '">編輯</button>' +
+                '<button type="button" class="btn btn-amber btn-sm" data-action="toggle-reward" data-id="' + esc(r.id) + '">' + (r.active !== false ? '下架' : '上架') + '</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-reward" data-id="' + esc(r.id) + '">刪除</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        var allVouchers = [];
+        state.students.forEach(function (stu) {
+          (stu.vouchers || []).forEach(function (v) {
+            allVouchers.push({ studentId: stu.id, studentName: stu.name, voucher: v });
+          });
+        });
+
+        var cvBox = document.getElementById('coach-vouchers-list');
+        if (allVouchers.length === 0) {
+          cvBox.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:12px;">尚無任何兌換票券紀錄。</div>';
+        } else {
+          cvBox.innerHTML = allVouchers.map(function (item) {
+            var v = item.voucher;
+            return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">' +
+              '<div>' +
+                '<strong style="font-size:13px;">' + esc(item.studentName) + ' — ' + esc(v.rewardName) + ' (' + esc(v.code) + ')</strong>' +
+                '<div style="font-size:11px;color:#64748B;">兌換日期：' + esc(v.redeemedAt) + '</div>' +
+              '</div>' +
+              (v.used
+                ? '<span class="cat-pill" style="background:#F1F5F9;color:#64748B;">已核銷</span>'
+                : '<button type="button" class="btn btn-primary btn-sm" data-action="use-voucher" data-sid="' + esc(item.studentId) + '" data-vid="' + esc(v.id) + '">確認核銷</button>') +
+            '</div>';
+          }).join('');
+        }
+
+        var stuListBox = document.getElementById('coach-students-list');
+        if (state.students.length === 0) {
+          stuListBox.innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:12px;">目前尚無學員帳號，可於上方新增或由學員自行建立。</div>';
+        } else {
+          stuListBox.innerHTML = state.students.map(function (stu) {
+            return '<div class="card" style="padding:12px 14px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+                '<strong style="font-size:13px;">' + esc(stu.avatar) + ' ' + esc(stu.name) + '（目前 ' + Number(stu.points || 0) + ' 點）' + (stu.pin ? ' 🔒' : '') + '</strong>' +
+                '<div style="display:flex;gap:6px;">' +
+                  (stu.pin
+                    ? '<button type="button" class="btn btn-amber btn-sm" data-action="clear-student-pin" data-id="' + esc(stu.id) + '">清除密碼鎖</button>'
+                    : '') +
+                  '<button type="button" class="btn btn-danger btn-sm" data-action="delete-student" data-id="' + esc(stu.id) + '">移除</button>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<input type="number" class="input-ctrl" id="adj-pts-' + esc(stu.id) + '" value="20" step="5" style="max-width:110px;" />' +
+                '<button type="button" class="btn btn-primary btn-sm" data-action="adjust-student-pts" data-id="' + esc(stu.id) + '">增減點數</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderTasks();
+        renderJournal();
+        renderRewards();
+        renderVouchers();
+        if (isCoachUnlocked) renderCoachConsole();
+      }
+
+      // ==================== H. 業務操作函式 ====================
+      function switchTab(tab) {
+        currentTab = tab;
+        ['tasks', 'journal', 'rewards', 'vouchers'].forEach(function (k) {
+          var btn = document.getElementById('tab-btn-' + k);
+          var panel = document.getElementById('panel-' + k);
+          if (btn) btn.classList.toggle('active', k === tab);
+          if (panel) panel.classList.toggle('active', k === tab);
+        });
+      }
+
+      function openTaskModal(drillId) {
+        if (!getActiveStudent()) {
+          showToast('請先建立或選擇一位羽球小將帳號再打卡喔！', true);
+          openAccountModal('create');
+          return;
+        }
+        var drill = state.drills.find(function (d) { return d.id === drillId; });
+        if (!drill) return;
+        activeDrillId = drillId;
+        tempTaskPhoto = '';
+
+        document.getElementById('m-task-cat').textContent = drill.category;
+        document.getElementById('m-task-pts').textContent = '+' + drill.points + ' 點';
+        document.getElementById('m-task-title').textContent = drill.title;
+        document.getElementById('m-task-target').textContent = '目標：' + drill.target;
+        document.getElementById('m-task-mantra').textContent = '「' + (drill.mantra || '專注眼神，動作標準最帥氣！') + '」';
+        document.getElementById('btn-submit-checkin').textContent = '🏅 完成訓練並領取 +' + drill.points + ' 點';
+        document.getElementById('m-task-svg').innerHTML = getCoachAnimSVG(drill.anim);
+
+        var steps = (drill.steps && drill.steps.length > 0) ? drill.steps : ['做好準備姿勢', '完成「' + drill.target + '」', '拍照上傳打卡領取點數'];
+        document.getElementById('m-task-steps').innerHTML = steps.map(function (s, idx) {
+          return '<div style="display:flex;gap:8px;align-items:flex-start;background:#fff;padding:8px 10px;border-radius:12px;border:1px solid #D1FAE5;margin-bottom:6px;font-size:12px;">' +
+            '<span style="width:20px;height:20px;border-radius:50%;background:#10B981;color:#fff;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' + (idx + 1) + '</span>' +
+            '<span>' + esc(s) + '</span>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('input-task-photo').value = '';
+        document.getElementById('task-photo-empty').style.display = 'block';
+        document.getElementById('task-photo-preview').style.display = 'none';
+        document.getElementById('input-task-note').value = '';
+
+        openModal('modal-task');
+      }
+
+      function setTaskPhotoPreview(dataUrl) {
+        tempTaskPhoto = dataUrl;
+        document.getElementById('img-task-preview').src = dataUrl;
+        document.getElementById('task-photo-empty').style.display = 'none';
+        document.getElementById('task-photo-preview').style.display = 'block';
+      }
+
+      function submitTaskCheckIn() {
+        var stu = getActiveStudent();
+        if (!stu) return;
+        if (!tempTaskPhoto) {
+          showToast('請先上傳照片或點擊「使用示範練習照」再打卡喔！', true);
+          return;
+        }
+        var drill = state.drills.find(function (d) { return d.id === activeDrillId; });
+        if (!drill) return;
+
+        var today = getTodayISO();
+        var nowT = getNowTime();
+        var note = document.getElementById('input-task-note').value.trim();
+
+        stu.lastActiveDate = today;
+        stu.completedTodayIds = stu.completedTodayIds || [];
+        if (stu.completedTodayIds.indexOf(drill.id) === -1) {
+          stu.completedTodayIds.push(drill.id);
+        }
+        stu.points = Number(stu.points || 0) + (Number(drill.points) || 0);
+
+        stu.journal.unshift({
+          id: 'j-' + Date.now(),
+          drillTitle: drill.title,
+          points: Number(drill.points) || 0,
+          trainDate: today,
+          timeStr: nowT,
+          note: note || '今天認真完成了「' + drill.title + '」自主訓練！',
+          photo: tempTaskPhoto,
+          stamped: false,
+          coachComment: '',
+          reviewedAt: ''
+        });
+
+        saveState();
+        closeModal('modal-task');
+        renderAll();
+        showToast('太棒了！完成「' + drill.title + '」獲得 +' + drill.points + ' 點，已寫入訓練日誌！');
+      }
+
+      function openJournalEditor(entryId) {
+        var stu = getActiveStudent();
+        if (!stu) {
+          showToast('請先建立或選擇一位羽球小將帳號！', true);
+          openAccountModal('create');
+          return;
+        }
+        tempJournalPhoto = '';
+        document.getElementById('input-je-photo').value = '';
+
+        if (entryId) {
+          var item = (stu.journal || []).find(function (j) { return j.id === entryId; });
+          if (!item) return;
+          document.getElementById('je-title-heading').textContent = '編輯訓練日期與心得';
+          document.getElementById('je-edit-id').value = item.id;
+          document.getElementById('je-date').value = item.trainDate || getTodayISO();
+          document.getElementById('je-drill-name').value = item.drillTitle;
+          document.getElementById('je-note').value = item.note || '';
+          if (item.photo) {
+            tempJournalPhoto = item.photo;
+            document.getElementById('img-je-preview').src = item.photo;
+            document.getElementById('je-photo-box').style.display = 'block';
+          } else {
+            document.getElementById('je-photo-box').style.display = 'none';
+          }
+        } else {
+          document.getElementById('je-title-heading').textContent = '寫下新的訓練日誌心得';
+          document.getElementById('je-edit-id').value = '';
+          document.getElementById('je-date').value = getTodayISO();
+          document.getElementById('je-drill-name').value = '';
+          document.getElementById('je-note').value = '';
+          document.getElementById('je-photo-box').style.display = 'none';
+        }
+
+        openModal('modal-journal-editor');
+      }
+
+      function saveJournal() {
+        var stu = getActiveStudent();
+        if (!stu) return;
+        var editId = document.getElementById('je-edit-id').value;
+        var trainDate = document.getElementById('je-date').value || getTodayISO();
+        var drillName = document.getElementById('je-drill-name').value.trim() || '自主練球心得筆記';
+        var note = document.getElementById('je-note').value.trim();
+
+        if (!note) {
+          showToast('請先寫下練習心得再儲存喔！', true);
+          return;
+        }
+
+        if (editId) {
+          var item = (stu.journal || []).find(function (j) { return j.id === editId; });
+          if (item) {
+            item.trainDate = trainDate;
+            item.drillTitle = drillName;
+            item.note = note;
+            item.photo = tempJournalPhoto || '';
+          }
+          showToast('訓練日誌日期與心得已更新！');
+        } else {
+          stu.journal.unshift({
+            id: 'j-' + Date.now(),
+            drillTitle: drillName,
+            points: 0,
+            trainDate: trainDate,
+            timeStr: getNowTime(),
+            note: note,
+            photo: tempJournalPhoto || '',
+            stamped: false,
+            coachComment: '',
+            reviewedAt: ''
+          });
+          showToast('已新增 ' + formatSlashDate(trainDate) + ' 的訓練日誌！');
+        }
+
+        saveState();
+        closeModal('modal-journal-editor');
+        renderAll();
+      }
+
+      // 學員 PIN 鎖函式
+      function updateStudentPinSlots() {
+        for (var i = 0; i < 4; i++) {
+          var slot = document.getElementById('spin-slot-' + i);
+          if (i < spinBuffer.length) {
+            slot.textContent = '●';
+            slot.classList.add('filled');
+          } else {
+            slot.textContent = '';
+            slot.classList.remove('filled');
+          }
+        }
+      }
+
+      function requestSwitchStudent(targetId) {
+        var curr = getActiveStudent();
+        if (curr && curr.id === targetId) {
+          closeModal('modal-account');
+          return;
+        }
+        var target = state.students.find(function (s) { return s.id === targetId; });
+        if (!target) return;
+
+        if (target.pin && /^\d{4}$/.test(target.pin)) {
+          pendingSwitchStudentId = target.id;
+          spinBuffer = '';
+          updateStudentPinSlots();
+          document.getElementById('spin-title').textContent = '🔐 ' + target.name + ' 的帳號保護鎖';
+          document.getElementById('spin-sub').textContent = '請輸入該小將的 4 位數 PIN 碼';
+          closeModal('modal-account');
+          openModal('modal-student-pin');
+        } else {
+          state.activeStudentId = target.id;
+          saveState();
+          closeModal('modal-account');
+          renderAll();
+          showToast('已切換為「' + target.name + '」的集點卡');
+        }
+      }
+
+      function pressStudentPinDigit(num) {
+        if (spinBuffer.length >= 4) return;
+        spinBuffer += num;
+        updateStudentPinSlots();
+        if (spinBuffer.length === 4) {
+          setTimeout(function () {
+            var target = state.students.find(function (s) { return s.id === pendingSwitchStudentId; });
+            if (target && spinBuffer === target.pin) {
+              state.activeStudentId = target.id;
+              pendingSwitchStudentId = null;
+              spinBuffer = '';
+              saveState();
+              closeModal('modal-student-pin');
+              renderAll();
+              showToast('解鎖成功，已切換為「' + target.name + '」');
+            } else {
+              showToast('PIN 碼不正確，請重新輸入', true);
+              spinBuffer = '';
+              updateStudentPinSlots();
+            }
+          }, 120);
+        }
+      }
+
+      // 教練 PIN 鎖函式
+      function updatePinSlots() {
+        for (var i = 0; i < 4; i++) {
+          var slot = document.getElementById('pin-slot-' + i);
+          if (i < pinBuffer.length) {
+            slot.textContent = '●';
+            slot.classList.add('filled');
+          } else {
+            slot.textContent = '';
+            slot.classList.remove('filled');
+          }
+        }
+      }
+
+      function pressPinDigit(num) {
+        if (pinBuffer.length >= 4) return;
+        pinBuffer += num;
+        updatePinSlots();
+        if (pinBuffer.length === 4) {
+          setTimeout(function () {
+            if (pinBuffer === state.coachPin) {
+              isCoachUnlocked = true;
+              closeModal('modal-coach-pin');
+              openModal('modal-coach-console');
+              renderCoachConsole();
+              showToast('教練／家長後台解鎖成功！');
+            } else {
+              showToast('PIN 碼錯誤，請重新輸入（預設 1234）', true);
+              pinBuffer = '';
+              updatePinSlots();
+            }
+          }, 120);
+        }
+      }
+
+      // ==================== I. 全域點擊事件委派 ====================
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-action]');
+        if (!el) return;
+        var action = el.getAttribute('data-action');
+
+        if (action === 'close-modal') {
+          closeModal(el.getAttribute('data-modal'));
+          return;
+        }
+
+        if (action === 'switch-tab') {
+          switchTab(el.getAttribute('data-tab'));
+          return;
+        }
+
+        // 學員自主帳號管理
+        if (action === 'open-account-modal') {
+          openAccountModal(el.getAttribute('data-mode') || 'switch');
+          return;
+        }
+
+        if (action === 'switch-acc-mode') {
+          accModalMode = el.getAttribute('data-mode');
+          var curr = getActiveStudent();
+          if (accModalMode === 'edit' && curr) {
+            editAccAvatar = curr.avatar || AVATAR_OPTIONS[0];
+            editAccTitle = curr.title || TITLE_OPTIONS[0];
+          }
+          syncAccountModalUI();
+          return;
+        }
+
+        if (action === 'pick-new-avatar') {
+          newAccAvatar = el.getAttribute('data-val');
+          renderPickerGroup('acc-new-avatar-picker', AVATAR_OPTIONS, newAccAvatar, 'pick-new-avatar', true);
+          return;
+        }
+
+        if (action === 'pick-new-title') {
+          newAccTitle = el.getAttribute('data-val');
+          renderPickerGroup('acc-new-title-picker', TITLE_OPTIONS, newAccTitle, 'pick-new-title', false);
+          return;
+        }
+
+        if (action === 'pick-edit-avatar') {
+          editAccAvatar = el.getAttribute('data-val');
+          renderPickerGroup('acc-edit-avatar-picker', AVATAR_OPTIONS, editAccAvatar, 'pick-edit-avatar', true);
+          return;
+        }
+
+        if (action === 'pick-edit-title') {
+          editAccTitle = el.getAttribute('data-val');
+          renderPickerGroup('acc-edit-title-picker', TITLE_OPTIONS, editAccTitle, 'pick-edit-title', false);
+          return;
+        }
+
+        if (action === 'create-student-account') {
+          var nameVal = document.getElementById('acc-new-name').value.trim();
+          var pinVal = document.getElementById('acc-new-pin').value.trim();
+          if (!nameVal) {
+            showToast('請先輸入小將的名字或暱稱！', true);
+            return;
+          }
+          if (pinVal && !/^\d{4}$/.test(pinVal)) {
+            showToast('個人保護鎖必須為 4 位數字，或留空不設鎖！', true);
+            return;
+          }
+          var newStu = {
+            id: 'stu-' + Date.now(),
+            name: nameVal,
+            avatar: newAccAvatar,
+            title: newAccTitle,
+            pin: pinVal || '',
+            points: 0,
+            lastActiveDate: getTodayISO(),
+            completedTodayIds: [],
+            vouchers: [],
+            journal: []
+          };
+          state.students.push(newStu);
+          state.activeStudentId = newStu.id;
+          saveState();
+          closeModal('modal-account');
+          renderAll();
+          showToast('已建立「' + newStu.name + '」的個人帳號！');
+          return;
+        }
+
+        if (action === 'update-student-account') {
+          var curr = getActiveStudent();
+          if (!curr) return;
+          var updatedName = document.getElementById('acc-edit-name').value.trim();
+          var updatedPin = document.getElementById('acc-edit-pin').value.trim();
+          if (!updatedName) {
+            showToast('名字或暱稱不能留空！', true);
+            return;
+          }
+          if (updatedPin && !/^\d{4}$/.test(updatedPin)) {
+            showToast('個人保護鎖必須為 4 位數字，或留空取消！', true);
+            return;
+          }
+          curr.name = updatedName;
+          curr.avatar = editAccAvatar;
+          curr.title = editAccTitle;
+          curr.pin = updatedPin || '';
+          saveState();
+          closeModal('modal-account');
+          renderAll();
+          showToast('已更新「' + curr.name + '」的個人帳號設定！');
+          return;
+        }
+
+        if (action === 'prepare-delete-account') {
+          document.getElementById('btn-acc-delete-step1').style.display = 'none';
+          document.getElementById('acc-delete-confirm-box').style.display = 'block';
+          return;
+        }
+
+        if (action === 'cancel-delete-account') {
+          document.getElementById('acc-delete-confirm-box').style.display = 'none';
+          document.getElementById('btn-acc-delete-step1').style.display = 'inline-flex';
+          return;
+        }
+
+        if (action === 'confirm-delete-account') {
+          var curr = getActiveStudent();
+          if (!curr) return;
+          var removedName = curr.name;
+          state.students = state.students.filter(function (s) { return s.id !== curr.id; });
+          state.activeStudentId = state.students.length > 0 ? state.students[0].id : '';
+          saveState();
+          closeModal('modal-account');
+          renderAll();
+          showToast('已移除「' + removedName + '」的帳號');
+          return;
+        }
+
+        if (action === 'select-student') {
+          requestSwitchStudent(el.getAttribute('data-id'));
+          return;
+        }
+
+        if (action === 'spin-key') {
+          pressStudentPinDigit(el.getAttribute('data-num'));
+          return;
+        }
+
+        if (action === 'spin-back') {
+          spinBuffer = spinBuffer.slice(0, -1);
+          updateStudentPinSlots();
+          return;
+        }
+
+        // 功課打卡與日誌
+        if (action === 'open-task') {
+          openTaskModal(el.getAttribute('data-id'));
+          return;
+        }
+
+        if (action === 'pick-task-photo') {
+          document.getElementById('input-task-photo').click();
+          return;
+        }
+
+        if (action === 'use-demo-photo') {
+          var drill = state.drills.find(function (d) { return d.id === activeDrillId; });
+          setTaskPhotoPreview(makeDemoPhotoDataUrl((drill ? drill.title : '自主訓練') + ' 打卡'));
+          showToast('已套用示範練習照片！');
+          return;
+        }
+
+        if (action === 'submit-task-checkin') {
+          submitTaskCheckIn();
+          return;
+        }
+
+        if (action === 'open-new-journal') {
+          openJournalEditor('');
+          return;
+        }
+
+        if (action === 'open-edit-journal') {
+          openJournalEditor(el.getAttribute('data-id'));
+          return;
+        }
+
+        if (action === 'pick-je-photo') {
+          document.getElementById('input-je-photo').click();
+          return;
+        }
+
+        if (action === 'clear-je-photo') {
+          tempJournalPhoto = '';
+          document.getElementById('input-je-photo').value = '';
+          document.getElementById('je-photo-box').style.display = 'none';
+          return;
+        }
+
+        if (action === 'save-journal') {
+          saveJournal();
+          return;
+        }
+
+        if (action === 'filter-journal-month') {
+          journalMonthFilter = el.getAttribute('data-month');
+          renderJournal();
+          return;
+        }
+
+        if (action === 'toggle-journal-photo') {
+          var box = document.getElementById('jphoto-' + el.getAttribute('data-id'));
+          if (box) {
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+          }
+          return;
+        }
+
+        if (action === 'redeem-reward') {
+          var stu = getActiveStudent();
+          var rew = state.rewards.find(function (r) { return r.id === el.getAttribute('data-id'); });
+          if (!stu || !rew || stu.points < rew.cost) return;
+          stu.points -= rew.cost;
+          var code = 'BDM-' + Math.floor(1000 + Math.random() * 9000);
+          stu.vouchers.unshift({
+            id: 'v-' + Date.now(),
+            code: code,
+            rewardName: rew.name,
+            emoji: rew.emoji || '🎁',
+            redeemedAt: formatSlashDate(getTodayISO()) + ' ' + getNowTime(),
+            used: false,
+            usedAt: ''
+          });
+          saveState();
+          renderAll();
+          switchTab('vouchers');
+          showToast('兌換成功！已產生「' + rew.name + '」電子票券（' + code + '）');
+          return;
+        }
+
+        if (action === 'filter-vouchers') {
+          voucherFilter = el.getAttribute('data-filter');
+          document.getElementById('vf-btn-unused').classList.toggle('active', voucherFilter === 'unused');
+          document.getElementById('vf-btn-used').classList.toggle('active', voucherFilter === 'used');
+          renderVouchers();
+          return;
+        }
+
+        // 教練／家長後台
+        if (action === 'open-coach-gate') {
+          if (isCoachUnlocked) {
+            openModal('modal-coach-console');
+            renderCoachConsole();
+          } else {
+            pinBuffer = '';
+            updatePinSlots();
+            openModal('modal-coach-pin');
+          }
+          return;
+        }
+
+        if (action === 'pin-key') {
+          pressPinDigit(el.getAttribute('data-num'));
+          return;
+        }
+
+        if (action === 'pin-back') {
+          pinBuffer = pinBuffer.slice(0, -1);
+          updatePinSlots();
+          return;
+        }
+
+        if (action === 'lock-coach') {
+          isCoachUnlocked = false;
+          closeModal('modal-coach-console');
+          renderAll();
+          showToast('已鎖定後台並返回學員端');
+          return;
+        }
+
+        if (action === 'switch-coach-tab') {
+          currentCoachSub = el.getAttribute('data-sub');
+          ['drills', 'reviews', 'rewards', 'students', 'settings'].forEach(function (k) {
+            document.getElementById('csub-btn-' + k).classList.toggle('active', k === currentCoachSub);
+            document.getElementById('cpanel-' + k).classList.toggle('active', k === currentCoachSub);
+          });
+          renderCoachConsole();
+          return;
+        }
+
+        if (action === 'reset-daily-tasks') {
+          state.students.forEach(function (s) { s.completedTodayIds = []; });
+          saveState();
+          renderAll();
+          showToast('已重置所有學員今日功課完成狀態！');
+          return;
+        }
+
+        if (action === 'save-drill') {
+          var editId = document.getElementById('edit-drill-id').value;
+          var title = document.getElementById('cd-title').value.trim();
+          var target = document.getElementById('cd-target').value.trim() || '完成每日目標';
+          var category = document.getElementById('cd-cat').value;
+          var points = parseInt(document.getElementById('cd-pts').value, 10) || 20;
+          var mantra = document.getElementById('cd-mantra').value.trim() || '專注眼神，動作標準最帥氣！';
+          var rawSteps = document.getElementById('cd-steps').value.trim();
+          var steps = rawSteps ? rawSteps.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : ['做好準備姿勢', '完成「' + target + '」', '拍照上傳打卡領取點數'];
+
+          if (!title) {
+            showToast('請輸入訓練項目名稱！', true);
+            return;
+          }
+
+          if (editId) {
+            var d = state.drills.find(function (x) { return x.id === editId; });
+            if (d) {
+              d.title = title;
+              d.target = target;
+              d.category = category;
+              d.points = points;
+              d.mantra = mantra;
+              d.steps = steps;
+            }
+            showToast('已更新訓練項目「' + title + '」');
+          } else {
+            state.drills.push({
+              id: 'd-' + Date.now(),
+              title: title,
+              category: category,
+              points: points,
+              target: target,
+              anim: category === '步法' ? 'step' : category === '體能' ? 'jump' : 'drive',
+              active: true,
+              mantra: mantra,
+              steps: steps
+            });
+            showToast('已新增訓練項目「' + title + '」');
+          }
+
+          document.getElementById('edit-drill-id').value = '';
+          document.getElementById('drill-form-title').textContent = '＋ 新增自主訓練項目';
+          document.getElementById('btn-cancel-drill-edit').style.display = 'none';
+          document.getElementById('cd-title').value = '';
+          document.getElementById('cd-target').value = '';
+          document.getElementById('cd-mantra').value = '';
+          document.getElementById('cd-steps').value = '';
+          saveState();
+          renderAll();
+          return;
+        }
+
+        if (action === 'edit-drill') {
+          var d = state.drills.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (!d) return;
+          document.getElementById('edit-drill-id').value = d.id;
+          document.getElementById('drill-form-title').textContent = '編輯訓練項目：' + d.title;
+          document.getElementById('btn-cancel-drill-edit').style.display = 'inline-flex';
+          document.getElementById('cd-title').value = d.title;
+          document.getElementById('cd-target').value = d.target;
+          document.getElementById('cd-cat').value = d.category;
+          document.getElementById('cd-pts').value = d.points;
+          document.getElementById('cd-mantra').value = d.mantra || '';
+          document.getElementById('cd-steps').value = (d.steps || []).join('\n');
+          return;
+        }
+
+        if (action === 'cancel-edit-drill') {
+          document.getElementById('edit-drill-id').value = '';
+          document.getElementById('drill-form-title').textContent = '＋ 新增自主訓練項目';
+          document.getElementById('btn-cancel-drill-edit').style.display = 'none';
+          document.getElementById('cd-title').value = '';
+          document.getElementById('cd-target').value = '';
+          document.getElementById('cd-mantra').value = '';
+          document.getElementById('cd-steps').value = '';
+          return;
+        }
+
+        if (action === 'toggle-drill') {
+          var d = state.drills.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (d) {
+            d.active = d.active === false ? true : false;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+
+        if (action === 'delete-drill') {
+          state.drills = state.drills.filter(function (x) { return x.id !== el.getAttribute('data-id'); });
+          saveState();
+          renderAll();
+          showToast('已刪除訓練項目');
+          return;
+        }
+
+        if (action === 'approve-journal') {
+          var stu = state.students.find(function (s) { return s.id === el.getAttribute('data-sid'); });
+          if (!stu) return;
+          var j = (stu.journal || []).find(function (x) { return x.id === el.getAttribute('data-jid'); });
+          if (!j) return;
+          var msgInput = document.getElementById('rev-msg-' + j.id);
+          var bonusInput = document.getElementById('rev-bonus-' + j.id);
+          var msg = msgInput ? msgInput.value.trim() : '';
+          var bonus = bonusInput ? (parseInt(bonusInput.value, 10) || 0) : 0;
+
+          j.stamped = true;
+          j.coachComment = msg || '動作標準、心得寫得很用心，教練蓋章認證！';
+          j.reviewedAt = formatSlashDate(getTodayISO()) + ' ' + getNowTime();
+          if (bonus > 0) {
+            stu.points += bonus;
+            j.points = (Number(j.points) || 0) + bonus;
+          }
+          saveState();
+          renderAll();
+          showToast('已送出教練評語並為 ' + stu.name + ' 蓋認證章！');
+          return;
+        }
+
+        if (action === 'save-reward') {
+          var editId = document.getElementById('edit-reward-id').value;
+          var name = document.getElementById('cr-name').value.trim();
+          var cost = parseInt(document.getElementById('cr-cost').value, 10) || 100;
+          var emoji = document.getElementById('cr-emoji').value;
+          var tag = document.getElementById('cr-tag').value.trim() || '目標獎勵';
+          if (!name) {
+            showToast('請輸入獎品名稱！', true);
+            return;
+          }
+          if (editId) {
+            var r = state.rewards.find(function (x) { return x.id === editId; });
+            if (r) {
+              r.name = name;
+              r.cost = cost;
+              r.emoji = emoji;
+              r.tag = tag;
+            }
+            showToast('已更新獎品「' + name + '」');
+          } else {
+            state.rewards.push({
+              id: 'r-' + Date.now(),
+              name: name,
+              cost: cost,
+              emoji: emoji,
+              tag: tag,
+              active: true
+            });
+            showToast('已新增獎品「' + name + '」');
+          }
+          document.getElementById('edit-reward-id').value = '';
+          document.getElementById('reward-form-title').textContent = '＋ 新增禮物商店獎品';
+          document.getElementById('btn-cancel-reward-edit').style.display = 'none';
+          document.getElementById('cr-name').value = '';
+          saveState();
+          renderAll();
+          return;
+        }
+
+        if (action === 'edit-reward') {
+          var r = state.rewards.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (!r) return;
+          document.getElementById('edit-reward-id').value = r.id;
+          document.getElementById('reward-form-title').textContent = '編輯獎品：' + r.name;
+          document.getElementById('btn-cancel-reward-edit').style.display = 'inline-flex';
+          document.getElementById('cr-name').value = r.name;
+          document.getElementById('cr-cost').value = r.cost;
+          document.getElementById('cr-emoji').value = r.emoji || '🏸';
+          document.getElementById('cr-tag').value = r.tag || '';
+          return;
+        }
+
+        if (action === 'cancel-edit-reward') {
+          document.getElementById('edit-reward-id').value = '';
+          document.getElementById('reward-form-title').textContent = '＋ 新增禮物商店獎品';
+          document.getElementById('btn-cancel-reward-edit').style.display = 'none';
+          document.getElementById('cr-name').value = '';
+          return;
+        }
+
+        if (action === 'toggle-reward') {
+          var r = state.rewards.find(function (x) { return x.id === el.getAttribute('data-id'); });
+          if (r) {
+            r.active = r.active === false ? true : false;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+
+        if (action === 'delete-reward') {
+          state.rewards = state.rewards.filter(function (x) { return x.id !== el.getAttribute('data-id'); });
+          saveState();
+          renderAll();
+          showToast('已刪除該獎品');
+          return;
+        }
+
+        if (action === 'use-voucher') {
+          var stu = state.students.find(function (s) { return s.id === el.getAttribute('data-sid'); });
+          if (!stu) return;
+          var v = (stu.vouchers || []).find(function (x) { return x.id === el.getAttribute('data-vid'); });
+          if (!v || v.used) return;
+          v.used = true;
+          v.usedAt = formatSlashDate(getTodayISO()) + ' ' + getNowTime();
+          saveState();
+          renderAll();
+          showToast('已核銷 ' + stu.name + ' 的「' + v.rewardName + '」票券！');
+          return;
+        }
+
+        if (action === 'add-student') {
+          var name = document.getElementById('new-stu-name').value.trim();
+          var avatar = document.getElementById('new-stu-avatar').value;
+          if (!name) {
+            showToast('請輸入新學員名字！', true);
+            return;
+          }
+          var created = {
+            id: 'stu-' + Date.now(),
+            name: name,
+            avatar: avatar,
+            title: '羽球新星',
+            pin: '',
+            points: 0,
+            lastActiveDate: getTodayISO(),
+            completedTodayIds: [],
+            vouchers: [],
+            journal: []
+          };
+          state.students.push(created);
+          if (!state.activeStudentId) state.activeStudentId = created.id;
+          document.getElementById('new-stu-name').value = '';
+          saveState();
+          renderAll();
+          showToast('已新增學員「' + name + '」');
+          return;
+        }
+
+        if (action === 'clear-student-pin') {
+          var stu = state.students.find(function (s) { return s.id === el.getAttribute('data-id'); });
+          if (stu) {
+            stu.pin = '';
+            saveState();
+            renderAll();
+            showToast('已清除「' + stu.name + '」的個人密碼鎖');
+          }
+          return;
+        }
+
+        if (action === 'adjust-student-pts') {
+          var stu = state.students.find(function (s) { return s.id === el.getAttribute('data-id'); });
+          var inp = document.getElementById('adj-pts-' + el.getAttribute('data-id'));
+          var delta = inp ? (parseInt(inp.value, 10) || 0) : 0;
+          if (!stu || delta === 0) return;
+          stu.points = Math.max(0, Number(stu.points || 0) + delta);
+          saveState();
+          renderAll();
+          showToast('已為 ' + stu.name + ' ' + (delta > 0 ? '+' : '') + delta + ' 點');
+          return;
+        }
+
+        if (action === 'delete-student') {
+          var id = el.getAttribute('data-id');
+          state.students = state.students.filter(function (s) { return s.id !== id; });
+          if (state.activeStudentId === id) {
+            state.activeStudentId = state.students.length > 0 ? state.students[0].id : '';
+          }
+          saveState();
+          renderAll();
+          showToast('已移除學員檔案');
+          return;
+        }
+
+        if (action === 'update-pin') {
+          var val = document.getElementById('new-pin-input').value.trim();
+          if (!/^\d{4}$/.test(val)) {
+            showToast('請輸入 4 位數字作為新 PIN 碼！', true);
+            return;
+          }
+          state.coachPin = val;
+          document.getElementById('new-pin-input').value = '';
+          saveState();
+          showToast('教練／家長後台 PIN 碼已更新！');
+          return;
+        }
+
+        if (action === 'trigger-cloud-sync') {
+          if (CloudSync.enabled) {
+            pushStateToCloud(false);
+          } else {
+            initCloudSync().then(function () {
+              if (CloudSync.enabled) {
+                pushStateToCloud(false);
+              } else {
+                showToast('目前為本機安全模式，資料已自動保存於本機');
+              }
+            });
+          }
+          return;
+        }
+
+        if (action === 'export-json-backup') {
+          try {
+            var jsonStr = JSON.stringify(state, null, 2);
+            var blob = new Blob([jsonStr], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'badminton-planner-backup-' + getTodayISO() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('已匯出 JSON 訓練備份檔！');
+          } catch (e) {
+            showToast('匯出備份時發生錯誤', true);
+          }
+          return;
+        }
+
+        if (action === 'reset-all-blank') {
+          state = createBlankState();
+          journalMonthFilter = 'ALL';
+          voucherFilter = 'unused';
+          saveState();
+          renderAll();
+          showToast('已全面重置為空白規劃狀態，可開始建立帳號與訓練功課！');
+          return;
+        }
+      });
+
+      // ==================== K. 表單與檔案上傳監聽 ====================
+      document.getElementById('ui-cat-filter').addEventListener('change', renderTasks);
+
+      document.getElementById('input-task-photo').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        compressImage(file, function (dataUrl) {
+          setTaskPhotoPreview(dataUrl);
+        });
+      });
+
+      document.getElementById('input-je-photo').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        compressImage(file, function (dataUrl) {
+          tempJournalPhoto = dataUrl;
+          document.getElementById('img-je-preview').src = dataUrl;
+          document.getElementById('je-photo-box').style.display = 'block';
+        });
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var imported = JSON.parse(ev.target.result);
+            state = normalizeState(imported);
+            journalMonthFilter = 'ALL';
+            voucherFilter = 'unused';
+            saveState();
+            renderAll();
+            showToast('已成功匯入 JSON 備份資料！');
+          } catch (err) {
+            showToast('JSON 檔案格式不正確，請選擇有效的備份檔', true);
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // ==================== L. 初始化 ====================
+      function initApp() {
+        SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+        initCloudSync();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
